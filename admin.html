@@ -126,7 +126,7 @@ async function loadFiles(){
  $('fileGrid').innerHTML='<div class="col-12 muted">Loading images…</div>';
  const {data,error}=await db.storage.from(BUCKET).list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});
  if(error){$('fileGrid').innerHTML='<div class="col-12 text-danger">Could not load images: '+error.message+'</div>';return;}
- const files=(data||[]).filter(f=>f.name && !f.name.startsWith('.'));
+ const files=(data||[]).filter(f=>f.name && !f.name.startsWith('.') && f.name!=='site-config.json');
  $('fileCount').textContent=files.length+' image(s) in the bucket root';
  if(!files.length){$('fileGrid').innerHTML='<div class="col-12 muted">No images uploaded yet.</div>';return;}
  $('fileGrid').innerHTML='';
