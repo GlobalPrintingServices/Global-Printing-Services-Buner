@@ -676,6 +676,26 @@ body{
     </div>
 
     <script>
+    // Load banner assignments saved from the admin panel
+    (async function loadManagedBanners(){
+      const configUrl='https://ctabngayaubcklmbwozq.supabase.co/storage/v1/object/public/website-images/site-config.json? t='+Date.now();
+      try{
+        const response=await fetch(configUrl.replace('? t=','?t='));
+        if(!response.ok)return;
+        const config=await response.json();
+        [1,2,3,4,5].forEach(n=>{
+          const file=config?.banners?.[String(n)];
+          const slide=document.querySelectorAll('#mainSlider .carousel-item')[n-1];
+          if(file && slide){
+            const img=slide.querySelector('img');
+            if(img)img.src='https://ctabngayaubcklmbwozq.supabase.co/storage/v1/object/public/website-images/'+encodeURIComponent(file).replace(/%2F/g,'/');
+          }
+        });
+      }catch(error){console.warn('Managed banners could not be loaded:',error);}
+    })();
+    </script>
+
+    <script>
         const WHATSAPP_NUMBER = '923438236208';
         
         // Helper function for placeholders for consistent 3-view display
