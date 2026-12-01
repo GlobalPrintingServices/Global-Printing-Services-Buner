@@ -61,6 +61,22 @@ body{background:#f3f6fa;color:var(--ink);font-family:Inter,system-ui,Arial,sans-
 <div class="alert alert-info small mb-0"><strong>Banner control:</strong> After uploading an image, choose Banner 1–5 under its thumbnail and press “Set Banner”. The home page will then use that image automatically. Product editing will be added separately.</div>
 </div></div>
 </div>
+
+<div class="card panel p-4 mb-4">
+ <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h5 class="fw-bold mb-1"><i class="bi bi-box-seam text-primary me-2"></i>Products Manager</h5><div class="small muted">Add, edit, update prices and remove products shown on the home page.</div></div><span id="productCount" class="badge text-bg-primary">Loading…</span></div>
+ <form id="productForm" class="row g-3">
+  <input type="hidden" id="productId">
+  <div class="col-md-6"><label class="form-label fw-semibold">Product name</label><input id="productTitle" class="form-control" required placeholder="e.g. 3D Acrylic Number Plate"></div>
+  <div class="col-md-3"><label class="form-label fw-semibold">Price (Rs)</label><input id="productPrice" class="form-control" type="number" min="0" required></div>
+  <div class="col-md-3"><label class="form-label fw-semibold">Old price (optional)</label><input id="productOld" class="form-control" type="number" min="0"></div>
+  <div class="col-md-4"><label class="form-label fw-semibold">Badge (optional)</label><input id="productPromo" class="form-control" placeholder="New / Sale / Bestseller"></div>
+  <div class="col-md-8"><label class="form-label fw-semibold">Main image URL</label><input id="productImage" class="form-control" placeholder="Paste image URL from Uploaded Images"></div>
+  <div class="col-md-4"><label class="form-label fw-semibold">Detail image 1 URL</label><input id="productImage2" class="form-control" placeholder="Optional"></div>
+  <div class="col-md-4"><label class="form-label fw-semibold">Detail image 2 URL</label><input id="productImage3" class="form-control" placeholder="Optional"></div>
+  <div class="col-md-4"><label class="form-label fw-semibold">Detail image 3 URL</label><input id="productImage4" class="form-control" placeholder="Optional"></div>
+  <div class="col-12 d-flex gap-2 flex-wrap"><button class="btn btn-brand" type="submit"><i class="bi bi-save me-1"></i><span id="productSaveLabel">Save Product</span></button><button class="btn btn-outline-secondary" type="button" id="productCancel">Clear Form</button><span id="productMsg" class="small align-self-center"></span></div>
+ </form><hr><div id="productsList" class="row g-3"><div class="col-12 muted">Loading products…</div></div>
+</div>
 <div class="card panel p-4">
 <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3"><div><h5 class="fw-bold mb-1">Uploaded Images</h5><div id="fileCount" class="small muted">Loading…</div></div></div>
 <div id="fileGrid" class="row g-3"><div class="col-12 muted">Please wait…</div></div>
@@ -78,7 +94,7 @@ const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 function message(id,text,kind='muted'){ $(id).className='small mt-3 '+kind; $(id).textContent=text; }
 function safeName(s){return s.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'image';}
-function showDashboard(){ $('loginCard').classList.add('hidden'); $('dashboard').classList.remove('hidden'); loadFiles(); }
+function showDashboard(){ $('loginCard').classList.add('hidden'); $('dashboard').classList.remove('hidden'); loadFiles(); loadProducts(); }
 async function checkSession(){
  const {data:{session}}=await db.auth.getSession();
  if(session && session.user.email?.toLowerCase()===ADMIN_EMAIL) showDashboard();
@@ -105,6 +121,47 @@ $('uploadBtn').addEventListener('click',async()=>{
  if(error){message('uploadMsg','Upload failed: '+error.message,'text-danger');return;}
  $('imageFile').value='';$('imageName').value='';message('uploadMsg','Image uploaded successfully.','text-success');await loadFiles();
 });
+
+const DEFAULT_PRODUCTS = [
+            { id: 1, title: 'Number Plate – S-1',         price: 300, old: 350, promo: 'Sale', img: 'assets/products/pro1/1.jpeg', imgs: ['assets/products/pro1/2.jpeg','assets/products/pro1/3.jpeg','assets/products/pro1/4.jpeg'] },
+            { id: 2, title: 'Acrylic Number Plate – S-2', price: 500, old: 550, promo: 'Bestseller', img: 'assets/products/pro2/1.jpeg', imgs: ['assets/products/pro2/2.jpeg','assets/products/pro2/3.jpeg','assets/products/pro2/4.jpeg'] },
+            { id: 3, title: 'Acrylic Number Plate – S-3', price: 550, old: 600, img: 'assets/products/pro3/1.jpeg', imgs: ['assets/products/pro3/2.jpeg','assets/products/pro3/3.jpeg','assets/products/pro3/4.jpeg'] },
+            
+			{ id: 4, title: 'Acrylic Number Plate – S-4', price: 750, old: 800, img: 'assets/products/pro4/1.jpeg', imgs: ['assets/products/pro4/2.jpeg','assets/products/pro4/3.jpeg','assets/products/pro4/4.jpeg'] },
+			{ id: 5, title: 'Number Plate – S-1',         price: 300, old: 350, promo: 'Sale', img: 'assets/products/pro1/1.jpeg', imgs: ['assets/products/pro1/2.jpeg','assets/products/pro1/3.jpeg','assets/products/pro1/4.jpeg'] },
+			{ id: 6, title: 'Acrylic Number Plate – S-5', price: 700, old: 750, promo: 'New', img: 'assets/products/pro6/1.jpeg', imgs: ['assets/products/pro6/2.jpeg','assets/products/pro6/3.jpeg','assets/products/pro6/4.jpeg'] },
+			
+			{ id: 7, title: 'Acrylic Number Plate – S-5', price: 600, old: 600, promo: 'New', img: 'assets/products/pro7/1.jpeg', imgs: ['assets/products/pro7/2.jpeg','assets/products/pro7/3.jpeg','assets/products/pro7/4.jpeg'] },
+			{ id: 8, title: 'Acrylic Number Plate – S-5', price: 650, old: 700, promo: 'New', img: 'assets/products/pro8/1.jpeg', imgs: ['assets/products/pro8/2.jpeg','assets/products/pro8/3.jpeg','assets/products/pro8/4.jpeg'] },
+			{ id: 9, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro9/1.jpeg', imgs: ['assets/products/pro9/2.jpeg','assets/products/pro9/3.jpeg','assets/products/pro9/4.jpeg'] },
+			
+			{ id: 10, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro10/1.jpeg', imgs: ['assets/products/pro10/2.jpeg','assets/products/pro10/3.jpeg','assets/products/pro10/4.jpeg'] },
+			{ id: 11, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro11/1.jpeg', imgs: ['assets/products/pro11/2.jpeg','assets/products/pro11/3.jpeg','assets/products/pro11/4.jpeg'] },
+			{ id: 12, title: 'Acrylic Number Plate – S-5', price: 300, old: 450, promo: 'New', img: 'assets/products/pro12/1.jpeg', imgs: ['assets/products/pro12/2.jpeg','assets/products/pro12/3.jpeg','assets/products/pro12/4.jpeg'] },
+
+            { id: 13, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro13/1.jpeg', imgs: ['assets/products/pro10/2.jpeg','assets/products/pro10/3.jpeg','assets/products/pro10/4.jpeg'] },
+			{ id: 14, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro14/1.jpeg', imgs: ['assets/products/pro11/2.jpeg','assets/products/pro11/3.jpeg','assets/products/pro11/4.jpeg'] },
+			{ id: 15, title: 'Acrylic Number Plate – S-5', price: 300, old: 450, promo: 'New', img: 'assets/products/pro15/1.jpeg', imgs: ['assets/products/pro12/2.jpeg','assets/products/pro12/3.jpeg','assets/products/pro12/4.jpeg'] },
+
+            { id: 16, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro16/1.jpeg', imgs: ['assets/products/pro10/2.jpeg','assets/products/pro10/3.jpeg','assets/products/pro10/4.jpeg'] },
+			{ id: 17, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro17/1.jpeg', imgs: ['assets/products/pro11/2.jpeg','assets/products/pro11/3.jpeg','assets/products/pro11/4.jpeg'] },
+			{ id: 18, title: 'Acrylic Number Plate – S-5', price: 300, old: 450, promo: 'New', img: 'assets/products/pro18/1.jpeg', imgs: ['assets/products/pro12/2.jpeg','assets/products/pro12/3.jpeg','assets/products/pro12/4.jpeg'] },
+
+			
+        ];
+let managedProducts = [];
+async function saveSiteConfig(config){const blob=new Blob([JSON.stringify(config,null,2)],{type:'application/json'});return await db.storage.from(BUCKET).upload('site-config.json',blob,{upsert:true,contentType:'application/json',cacheControl:'0'});}
+async function loadProducts(){ $('productsList').innerHTML='<div class="col-12 muted">Loading products…</div>';const config=await readSiteConfig();managedProducts=Array.isArray(config.products)?config.products:DEFAULT_PRODUCTS.map(p=>({...p}));renderAdminProducts();}
+function renderAdminProducts(){
+ $('productCount').textContent=managedProducts.length+' products';const root=$('productsList');root.innerHTML='';
+ if(!managedProducts.length){root.innerHTML='<div class="col-12 muted">No products yet. Add your first product above.</div>';return;}
+ managedProducts.forEach(p=>{const col=document.createElement('div');col.className='col-12 col-md-6 col-xl-4';const card=document.createElement('div');card.className='border rounded-3 p-3 h-100 bg-white d-flex gap-3';const img=document.createElement('img');img.src=p.img||'';img.alt=p.title;img.style='width:96px;height:96px;object-fit:cover;border-radius:10px;background:#eef2f6';const info=document.createElement('div');info.className='flex-grow-1 min-w-0';const name=document.createElement('div');name.className='fw-bold text-break';name.textContent=p.title;const price=document.createElement('div');price.className='small text-primary fw-semibold';price.textContent='Rs '+Number(p.price||0).toLocaleString('en-PK');const badge=document.createElement('div');badge.className='small muted';badge.textContent=p.promo||'No badge';const actions=document.createElement('div');actions.className='d-flex gap-2 mt-2';const edit=document.createElement('button');edit.className='btn btn-sm btn-outline-primary';edit.textContent='Edit';edit.onclick=()=>editProduct(p.id);const del=document.createElement('button');del.className='btn btn-sm btn-outline-danger';del.textContent='Delete';del.onclick=()=>deleteProduct(p.id);actions.append(edit,del);info.append(name,price,badge,actions);card.append(img,info);col.append(card);root.append(col);});
+}
+function editProduct(id){const p=managedProducts.find(x=>String(x.id)===String(id));if(!p)return;$('productId').value=p.id;$('productTitle').value=p.title||'';$('productPrice').value=p.price??'';$('productOld').value=p.old??'';$('productPromo').value=p.promo||'';$('productImage').value=p.img||'';const imgs=p.imgs||[];$('productImage2').value=imgs[0]||'';$('productImage3').value=imgs[1]||'';$('productImage4').value=imgs[2]||'';$('productSaveLabel').textContent='Update Product';$('productTitle').focus();}
+$('productCancel').addEventListener('click',()=>{$('productForm').reset();$('productId').value='';$('productSaveLabel').textContent='Save Product';$('productMsg').textContent='';});
+$('productForm').addEventListener('submit',async e=>{e.preventDefault();const title=$('productTitle').value.trim(),img=$('productImage').value.trim();if(!title){$('productMsg').textContent='Enter a product name.';return;}if(!img){$('productMsg').textContent='Add a main image URL. Upload an image below and copy its URL.';return;}const oldId=$('productId').value;const p={id:oldId?Number(oldId):Math.max(0,...managedProducts.map(x=>Number(x.id)||0))+1,title,price:Number($('productPrice').value),old:$('productOld').value?Number($('productOld').value):0,promo:$('productPromo').value.trim(),img,imgs:[$('productImage2').value.trim(),$('productImage3').value.trim(),$('productImage4').value.trim()].filter(Boolean)};if(!p.imgs.length)p.imgs=[img];if(oldId)managedProducts=managedProducts.map(x=>String(x.id)===String(oldId)?p:x);else managedProducts.push(p);$('productMsg').textContent='Saving…';const config=await readSiteConfig();config.products=managedProducts;const {error}=await saveSiteConfig(config);if(error){$('productMsg').textContent='Save failed: '+error.message;return;}$('productMsg').textContent='Saved! Refresh the website to see changes.';$('productForm').reset();$('productId').value='';$('productSaveLabel').textContent='Save Product';renderAdminProducts();});
+async function deleteProduct(id){const p=managedProducts.find(x=>String(x.id)===String(id));if(!p||!confirm('Delete product "'+p.title+'"?'))return;const next=managedProducts.filter(x=>String(x.id)!==String(id));const config=await readSiteConfig();config.products=next;const {error}=await saveSiteConfig(config);if(error){alert('Could not delete: '+error.message);return;}managedProducts=next;renderAdminProducts();}
+
 async function readSiteConfig(){
  const {data,error}=await db.storage.from(BUCKET).download('site-config.json');
  if(error)return {banners:{}};
