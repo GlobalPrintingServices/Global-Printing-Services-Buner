@@ -58,7 +58,7 @@ body{background:#f3f6fa;color:var(--ink);font-family:Inter,system-ui,Arial,sans-
 <li>Copy an image's public URL to use it on the website.</li>
 <li>Delete only images you no longer need.</li>
 </ul>
-<div class="alert alert-warning small mb-0"><strong>Important:</strong> Uploading an image stores it safely, but does not automatically replace a banner or product on the home page yet. We will connect those website sections to the manager in the next step.</div>
+<div class="alert alert-info small mb-0"><strong>Banner control:</strong> After uploading an image, choose Banner 1–5 under its thumbnail and press “Set Banner”. The home page will then use that image automatically. Product editing will be added separately.</div>
 </div></div>
 </div>
 <div class="card panel p-4">
@@ -105,6 +105,23 @@ $('uploadBtn').addEventListener('click',async()=>{
  if(error){message('uploadMsg','Upload failed: '+error.message,'text-danger');return;}
  $('imageFile').value='';$('imageName').value='';message('uploadMsg','Image uploaded successfully.','text-success');await loadFiles();
 });
+async function readSiteConfig(){
+ const {data,error}=await db.storage.from(BUCKET).download('site-config.json');
+ if(error)return {banners:{}};
+ try{return JSON.parse(await data.text());}catch(e){return {banners:{}};}
+}
+async function assignBanner(fileName,slot,button){
+ if(!slot)return;
+ button.disabled=true;button.textContent='Saving…';
+ const config=await readSiteConfig();
+ config.banners=config.banners||{};
+ config.banners[slot]=fileName;
+ const blob=new Blob([JSON.stringify(config,null,2)],{type:'application/json'});
+ const {error}=await db.storage.from(BUCKET).upload('site-config.json',blob,{upsert:true,contentType:'application/json',cacheControl:'0'});
+ button.disabled=false;button.textContent='Set Banner';
+ if(error){message('uploadMsg','Could not save banner setting: '+error.message,'text-danger');return;}
+ message('uploadMsg','Banner '+slot+' updated. Refresh the home page to see the change.','text-success');
+}
 async function loadFiles(){
  $('fileGrid').innerHTML='<div class="col-12 muted">Loading images…</div>';
  const {data,error}=await db.storage.from(BUCKET).list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});
@@ -128,7 +145,14 @@ async function loadFiles(){
    del.disabled=true;const {error}=await db.storage.from(BUCKET).remove([file.name]);
    if(error){alert('Delete failed: '+error.message);del.disabled=false;}else await loadFiles();
   };
-  actions.append(copy,del);body.append(title,url,actions);card.append(img,body);col.append(card);$('fileGrid').append(col);
+  actions.append(copy,del);
+  const bannerRow=document.createElement('div');bannerRow.className='d-flex gap-2 mt-2';
+  const bannerSelect=document.createElement('select');bannerSelect.className='form-select form-select-sm';
+  bannerSelect.innerHTML='<option value="">Choose banner…</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'">Banner '+n+'</option>').join('');
+  const setBanner=document.createElement('button');setBanner.className='btn btn-sm btn-brand text-nowrap';setBanner.textContent='Set Banner';
+  setBanner.onclick=()=>assignBanner(file.name,bannerSelect.value,setBanner);
+  bannerRow.append(bannerSelect,setBanner);
+  body.append(title,url,actions,bannerRow);card.append(img,body);col.append(card);$('fileGrid').append(col);
  });
 }
 checkSession();
