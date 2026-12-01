@@ -821,8 +821,25 @@ body{
             modal.show();
         }
 
-        // Initialize Products
-        renderProducts(PRODUCTS);
+        // Load products managed from the admin panel; keep built-in products as fallback.
+        async function loadManagedProducts() {
+            try {
+                const response = await fetch('https://ctabngayaubcklmbwozq.supabase.co/storage/v1/object/public/website-images/site-config.json?t=' + Date.now());
+                if (response.ok) {
+                    const config = await response.json();
+                    if (Array.isArray(config.products)) {
+                        PRODUCTS.splice(0, PRODUCTS.length, ...config.products.map(p => ({
+                            ...p,
+                            imgs: Array.isArray(p.imgs) && p.imgs.length ? p.imgs : [p.img]
+                        })));
+                    }
+                }
+            } catch (error) {
+                console.warn('Could not load admin-managed products; showing built-in products.', error);
+            }
+            renderProducts(PRODUCTS);
+        }
+        loadManagedProducts();
 
         // Search Engine
         document.getElementById('searchBtn').addEventListener('click', () => {
