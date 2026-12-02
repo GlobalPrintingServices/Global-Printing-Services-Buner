@@ -1,140 +1,977 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Global Printing | Admin Panel</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Printing Services & Acrylic Products</title>
+    <meta name="description" content="Premium Custom Printing, Laser Cutting, and Acrylic Products.">
+
+
+
+    <!-- 1. FACEBOOK / WHATSAPP OPEN GRAPH TAGS -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Global Printing Services & Acrylic Products" />
+    <meta property="og:description" content="Premium Custom Printing, Laser Cutting, and Acrylic Products." />
+
+
+
+    
+	<!-- 2. CHANGE THE TWO LINKS BELOW TO YOUR ACTUAL WEBSITE LINK -->
+    <meta property="og:url" content="https://www.yourwebsite.com/" />
+    <meta property="og:image" content="/assets/main-banner/1.jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="370" />
+
+
+
+
+    <!-- . TWITTER / X CARD TAGS -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Global Printing Services & Acrylic Products" />
+    <meta name="twitter:description" content="Premium Custom Printing, Laser Cutting, and Acrylic Products." />
+    <meta name="twitter:image" content="https://www.yourwebsite.com/assets/products/1.jpeg" />
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            /* Professional Global Color Palette */
+            --brand-primary: #10487c; /* Dark blue */
+            --brand-hover: #2b2db0; /* Dark Blue for interactions */
+            --accent-gold: #d69e2e; /* Premium Gold for promotions */
+            --bg-light: #fcfcf8; /* Clean cool gray background */
+            --text-main: #2d3748;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            overflow-x: hidden;
+            color: var(--text-main);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: #020b3b; /* Darker navy for top bar */
+            color: #e2e8f0;
+            padding: 10px 0;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navbar */
+        .brand-bg {
+            background: var(--brand-primary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ffffff, #e2e8f0);
+            color: var(--brand-primary);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Sleek Marquee (Promotional) */
+        .marquee-wrapper {
+            background: var(--accent-gold);
+            color: #1a202c;
+            padding: 12px 0;
+            font-weight: 700;
+            font-size: 14px;
+            overflow: hidden;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .marquee-wrapper p {
+            display: inline-block;
+            padding-left: 100%;
+            margin: 0;
+            animation: scroll 25s linear infinite;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Banners */
+        .banner-img {
+            height: 420px;
+            object-fit: cover;
+            border-radius: 0 0 20px 20px;
+        }
+
+        @media (max-width: 768px) {
+            .banner-img { height: 220px; border-radius: 0; }
+            .social-mobile { flex-direction: row; gap: 15px; justify-content: center; margin-top: 15px; }
+        }
+
+        /* Product Cards */
+        .product-card {
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: #ffffff;
+            overflow: hidden;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-color: var(--brand-primary);
+        }
+        .product-empty-card {
+            border-style: dashed;
+            border-color: #cbd7e4;
+            background: #fff;
+        }
+        .product-placeholder-image {
+            height: 240px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #8293a8;
+            background: linear-gradient(145deg, #f8fafc, #edf2f7);
+            border-bottom: 1px dashed #cbd7e4;
+        }
+        .product-placeholder-image i { font-size: 42px; color: #b18a3d; }
+        .product-placeholder-image span { font-size: 12px; font-weight: 600; }
+        .empty-slot-label {
+            color: #a27625;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+            margin-bottom: 7px;
+        }
+
+        .product-card img {
+            display: block;
+            height: 240px;
+            object-fit: contain;
+            object-position: center;
+            width: 100%;
+            background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+            padding: 14px;
+            margin: 0 auto;
+        }
+        .catalog-content {
+            width: 100%;
+            max-width: 1500px;
+            margin: 0 auto;
+            padding-left: clamp(12px, 2vw, 28px);
+            padding-right: clamp(12px, 2vw, 28px);
+        }
+        .category-filter-wrap {
+            max-width: 1420px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #productGrid {
+            justify-content: center;
+            align-items: stretch;
+            margin-left: 0;
+            margin-right: 0;
+        }
+        #productGrid > [class*="col-"] {
+            display: flex;
+        }
+        #productGrid .product-card {
+            width: 100%;
+            text-align: left;
+        }
+        .catalog-content .d-flex.justify-content-between {
+            max-width: 1420px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 4px;
+        }
+        @media (min-width: 1400px) {
+            .catalog-content { max-width: 1560px; }
+        }
+        @media (max-width: 575.98px) {
+            .product-card img { height: 210px; }
+        }
+        
+        /* Promotional Badge */
+        .promo-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent-gold);
+            color: #1a202c;
+            padding: 5px 12px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 2;
+            text-transform: uppercase;
+        }
+
+        .price-tag {
+            font-size: 1.35rem;
+            color: var(--brand-primary);
+            font-weight: 800;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: #fff;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 100px;
+        }
+        .sidebar a {
+            color: #4a5568;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #edf2f7;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .sidebar a i { margin-right: 10px; color: var(--brand-primary); }
+        .sidebar a:hover {
+            color: var(--brand-primary);
+            padding-left: 8px;
+            border-bottom-color: var(--brand-primary);
+        }
+
+        /* Buttons */
+        .btn-brand {
+            background: var(--brand-primary);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            transition: background 0.3s;
+        }
+        .btn-brand:hover {
+            background: var(--brand-hover);
+            color: #fff;
+        }
+
+        /* Category Chips */
+        .category-chip {
+            background: #fff;
+            padding: 15px 10px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            text-align: center;
+            font-weight: 600;
+            font-size: 14px;
+            border: 2px solid transparent;
+            transition: 0.3s;
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a5568;
+        }
+        .category-chip:hover {
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
+            transform: translateY(-3px);
+        }
+
+        .category-filter-wrap {
+            background: linear-gradient(135deg, #ffffff, #f2f6fb);
+            border: 1px solid #e7edf5;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 8px 24px rgba(16,72,124,.06);
+        }
+        .category-filter-kicker {
+            color: var(--brand-primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+        }
+        .category-filter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .category-chip {
+            min-height: 58px;
+            gap: 9px;
+            border: 1px solid #e5eaf1;
+            box-shadow: 0 3px 10px rgba(0,0,0,.04);
+            font-size: 13px;
+            padding: 12px 9px;
+        }
+        .category-chip i { font-size: 17px; color: var(--brand-primary); }
+        .category-chip.active {
+            background: var(--brand-primary);
+            color: #fff;
+            border-color: var(--brand-primary);
+            box-shadow: 0 6px 16px rgba(16,72,124,.2);
+        }
+        .category-chip.active i { color: #fff; }
+        @media (max-width: 991.98px) {
+            .category-filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 575.98px) {
+            .category-filter-wrap { padding: 15px; }
+            .category-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+            .category-chip { min-height: 52px; font-size: 12px; }
+        }
+
+        /* Decorative Modal Thumbnails */
+        .thumb-wrapper {
+            position: relative;
+            padding: 4px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            background: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .thumb-wrapper:hover, .thumb-wrapper.active {
+            border-color: var(--brand-primary);
+            box-shadow: 0 4px 10px rgba(26, 54, 93, 0.15);
+            transform: translateY(-2px);
+        }
+        .thumb-img {
+            height: 75px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+        .thumb-icon {
+            position: absolute;
+            bottom: -8px;
+            right: -8px;
+            background: var(--brand-primary);
+            color: #fff;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        .thumb-wrapper:hover .thumb-icon { opacity: 1; }
+    </style>
+
 <style>
-:root{--navy:#10487c;--gold:#d69e2e;--ink:#243247;--muted:#6b7788}
-body{background:#f3f6fa;color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}
-.top{background:linear-gradient(120deg,#082c50,#14568c);color:white;padding:22px 0}
-.brand{font-weight:800;letter-spacing:.2px}.brand small{display:block;font-weight:400;opacity:.8}
-.wrap{max-width:1100px}.panel{border:0;border-radius:18px;box-shadow:0 10px 35px rgba(15,40,70,.08)}
-.btn-brand{background:var(--navy);color:#fff;border:0}.btn-brand:hover{background:#0a345b;color:#fff}
-.form-control,.form-select{border-radius:10px;padding:11px}.nav-pills .nav-link{color:var(--navy);border-radius:10px}.nav-pills .nav-link.active{background:var(--navy)}
-.file-card{border:1px solid #e8edf3;border-radius:14px;overflow:hidden;background:#fff;height:100%}
-.file-card img{width:100%;height:170px;object-fit:cover;background:#eef2f6}
-.muted{color:var(--muted)}.hidden{display:none!important}
+/* Global Printing premium visual refresh */
+:root {
+  --brand-primary: #123b63;
+  --brand-hover: #0b2946;
+  --accent-gold: #e6b84a;
+  --bg-light: #f3f6fb;
+  --text-main: #233247;
+}
+body {
+  background:
+    radial-gradient(circle at 8% 8%, rgba(230,184,74,.10), transparent 24rem),
+    linear-gradient(180deg, #f7f9fc 0%, #eef3f9 100%);
+  color: var(--text-main);
+}
+.top-bar {
+  background: linear-gradient(90deg, #091e35, #163f66, #091e35);
+  color: #eaf2fb;
+}
+.brand-bg {
+  background: linear-gradient(105deg, #0d2d4d 0%, #174e7b 58%, #123b63 100%);
+  box-shadow: 0 8px 24px rgba(8,34,58,.22);
+}
+.logo-box {
+  border: 2px solid rgba(230,184,74,.75);
+  background: linear-gradient(145deg, #fff, #e8edf4);
+  color: #123b63;
+  box-shadow: 0 5px 15px rgba(0,0,0,.14);
+}
+.navbar-brand .fw-bold,
+.navbar-brand .fs-4 { letter-spacing: -.35px; }
+.marquee-wrapper {
+  background: linear-gradient(90deg, #f2c65c, #ffe5a0, #e8b64a);
+  color: #33250b;
+  box-shadow: 0 4px 14px rgba(133,91,14,.12);
+}
+.category-filter-wrap {
+  background: linear-gradient(135deg, rgba(255,255,255,.98), rgba(235,242,250,.98));
+  border: 1px solid #dce6f1;
+  border-radius: 22px;
+  box-shadow: 0 14px 38px rgba(22,58,91,.09);
+  position: relative;
+  overflow: hidden;
+}
+.category-filter-wrap:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, #123b63, #3d83b8, #e6b84a);
+}
+.category-filter-kicker {
+  color: #b17b19;
+  letter-spacing: 2.2px;
+}
+.category-filter-heading h3 {
+  color: #163b5e;
+  letter-spacing: -.5px;
+}
+.category-chip {
+  background: rgba(255,255,255,.95);
+  border: 1px solid #dce5ef;
+  color: #30465e;
+  border-radius: 13px;
+  box-shadow: 0 4px 12px rgba(21,54,84,.055);
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease;
+}
+.category-chip i { color: #bd8a2b; }
+.category-chip:hover {
+  background: #fdf8ec;
+  border-color: #d8ad52;
+  color: #123b63;
+  box-shadow: 0 9px 20px rgba(22,58,91,.11);
+  transform: translateY(-3px);
+}
+.category-chip.active {
+  background: linear-gradient(115deg, #123b63, #1d5d8b);
+  border-color: #174d78;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(18,59,99,.24);
+}
+.category-chip.active i { color: #ffd777; }
+.catalog-products-heading h3 {
+  color: #173c60;
+  letter-spacing: -.5px;
+}
+.catalog-products-heading .badge,
+.badge.bg-primary {
+  background: linear-gradient(110deg, #174b78, #267bb0) !important;
+  box-shadow: 0 4px 12px rgba(23,75,120,.18);
+}
+.product-card {
+  border: 1px solid #e3eaf2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 7px 22px rgba(20,49,77,.07);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(230,184,74,.75);
+  box-shadow: 0 16px 34px rgba(20,49,77,.14);
+}
+.product-card img {
+  background: linear-gradient(180deg, #fff 0%, #f4f7fb 100%);
+  border-bottom: 1px solid #edf1f6;
+}
+.product-card .card-body {
+  background: linear-gradient(180deg, #fff 0%, #f8fafd 100%) !important;
+  border-top: 0 !important;
+}
+.product-card .card-title { color: #263d55 !important; }
+.price-tag { color: #174f7c; }
+.btn-brand {
+  background: linear-gradient(105deg, #123b63, #1d6394);
+  border-radius: 10px;
+  box-shadow: 0 5px 13px rgba(18,59,99,.16);
+}
+.btn-brand:hover {
+  background: linear-gradient(105deg, #0b2946, #174b78);
+  transform: translateY(-1px);
+}
+.promo-badge {
+  background: linear-gradient(110deg, #e6b84a, #ffdc83);
+  color: #39290b;
+}
+#productGrid .product-card .card-body { padding: 17px; }
+footer {
+  border-top: 4px solid #e6b84a !important;
+  background: linear-gradient(180deg, #fff, #f3f7fb) !important;
+}
+footer h5, footer .fs-5 { color: #173c60 !important; }
+footer .text-muted { color: #617286 !important; }
+.location-section h2 { color: #173c60; font-weight: 800; }
+.map-container {
+  border: 5px solid #fff;
+  box-shadow: 0 12px 30px rgba(17,48,77,.14);
+}
+.directions-btn {
+  background: linear-gradient(110deg, #174b78, #267bb0);
+  box-shadow: 0 6px 16px rgba(23,75,120,.2);
+}
+#productModal .modal-content { box-shadow: 0 20px 60px rgba(8,29,49,.22) !important; }
+#productModal .modal-header { border-bottom: 1px solid #e7edf4 !important; }
+@media (max-width: 575.98px) {
+  .category-filter-wrap { border-radius: 16px; }
+  .catalog-products-heading { gap: 10px; }
+  .catalog-products-heading h3 { font-size: 1.2rem; }
+}
+</style>
+
+</head>
+
+
+
+
+<body>
+
+
+
+    <div class="top-bar">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap">
+            <div><i class="bi bi-globe-americas"></i> Shipping Premium Products Nationwide & Worldwide</div>
+            <a href="contact.html" class="text-white text-decoration-none fw-medium"><i class="bi bi-headset"></i> 24/7 Support: Contact Us</a>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark brand-bg sticky-top" >
+	
+        <div class="container">
+		<!-- GLobal Priting & Laser Hub Logo -->
+            <a class="navbar-brand d-flex align-items-center gap-3" href="#">
+                <div class="logo-box">GPL</div>
+                <div class="lh-sm">
+                    <div class="fw-bold fs-4">Global Printing & Laser Hub</div>
+                    <small style="font-size: 0.8rem; opacity: 0.9;"> Find your products here </small>
+                </div>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+			<!-- youtube,facebook,tiktok,about us -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+               
+			    <ul class="navbar-nav ms-auto social-mobile align-items-center">
+                    <li class="nav-item"><a class="nav-link text-white" href="https://www.youtube.com/@gprinting9688" target="_blank" title="YouTube"><i class="bi bi-youtube fs-4"></i></a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="https://www.facebook.com/people/Global-Printing-Services-Khudu-Khel-Buner/61566971782024/?rdid=qG1kmkgjHKi8Q8MQ&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1EVXRexQuJ%2F" title="Facebook"><i class="bi bi-facebook fs-4"></i></a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="https://www.tiktok.com/@muradali29998" title="TikTok"><i class="bi bi-tiktok fs-4"></i></a></li>
+                    <li class="nav-item"><a class="btn btn-outline-light btn-sm ms-lg-3 fw-bold rounded-pill px-3" href="#about">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+	<!-- Marquee -->	
+<div class="marquee-wrapper shadow-sm">
+    <p>
+        🔥 FLASH SALE:  Flat 10% OFF on Bulk Orders on 21-jun-2026 ! &nbsp; • &nbsp;
+        📦 Standard Laser cutting at your door step  &nbsp; • &nbsp;
+        ⭐ Ranked #1 in Laser Cutting Quality &nbsp; • &nbsp;
+        💬 Call us on WhatsApp for Custom Designs!
+    </p>
+</div>
+
+<style>
+.marquee-wrapper{
+    overflow:hidden;
+    white-space:nowrap;
+    width:100%;
+    background:rgb(241, 200, 13);
+    padding:10px 0;
+}
+
+.marquee-wrapper p{
+    display:inline-block;
+    padding-left:100%;
+    animation: marquee 27s linear infinite;
+}
+
+/* Stop on mouse hover */
+.marquee-wrapper:hover p{
+    animation-play-state: paused;
+}
+
+/* Stop on finger touch (mobile) */
+.marquee-wrapper:active p{
+    animation-play-state: paused;
+}
+
+@keyframes marquee{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(-100%);
+    }
+}
+</style>
+
+
+	
+<!-- Main Slider banner -->
+  <div class="container-fluid p-0 p-md-3">
+    <div id="mainSlider"
+         class="carousel slide shadow rounded mx-auto"
+         style="max-width:1400px;width:100%;overflow:hidden;"
+         data-bs-ride="carousel"
+         data-bs-interval="3000"
+         data-bs-pause="hover">
+
+        <!-- Indicators -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="2"></button>
+            <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="3"></button>
+            <button type="button" data-bs-target="#mainSlider" data-bs-slide-to="4"></button>
+        </div>
+
+        <!-- Slides Banners-->
+        <div class="carousel-inner rounded">
+
+            <div class="carousel-item active">
+                <img src="assets/main-banner/1.jpeg"
+                     onerror="this.src='https://placehold.co/1400x420?text=Banner+1'"
+                     class="d-block w-100 banner-img"
+                     alt="Banner 1">
+            </div>
+
+            <div class="carousel-item">
+                <img src="assets/main-banner/2.jpeg"
+                     onerror="this.src='https://placehold.co/1400x420?text=Banner+2'"
+                     class="d-block w-100 banner-img"
+                     alt="Banner 2">
+            </div>
+
+            <div class="carousel-item">
+                <img src="assets/main-banner/3.jpeg"
+                     onerror="this.src='https://placehold.co/1400x420?text=Banner+3'"
+                     class="d-block w-100 banner-img"
+                     alt="Banner 3">
+            </div>
+
+            <div class="carousel-item">
+                <img src="assets/main-banner/4.jpeg"
+                     onerror="this.src='https://placehold.co/1400x420?text=Banner+4'"
+                     class="d-block w-100 banner-img"
+                     alt="Banner 4">
+            </div>
+
+            <div class="carousel-item">
+                <img src="assets/main-banner/5.jpeg"
+                     onerror="this.src='https://placehold.co/1400x420?text=Banner+5'"
+                     class="d-block w-100 banner-img"
+                     alt="Banner 5">
+            </div>
+
+        </div>
+
+        <!-- Previous -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainSlider" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <!-- Next -->
+        <button class="carousel-control-next" type="button" data-bs-target="#mainSlider" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+</div>
+
+
+
+
+    
+			
+			
+			
+		<!-- Category Chips below main banner -->
+            <div class="col-12 catalog-content">
+                
+                <!-- Product categories: click a button to show only that category -->
+                <div class="category-filter-wrap mb-5">
+                    <div class="category-filter-heading">
+                        <span class="category-filter-kicker">EXPLORE OUR COLLECTION</span>
+                        <h3 class="fw-bold mb-1">Shop by Category</h3>
+                        <p class="text-muted mb-0">Choose a category to view its products.</p>
+                    </div>
+                    <div class="category-filter-grid mt-3" id="categoryFilters">
+                        <button type="button" class="category-chip active" data-category="all"><i class="bi bi-grid-fill"></i> All Products</button>
+                        <button type="button" class="category-chip" data-category="Shields Award"><i class="bi bi-trophy-fill"></i> Shields Award</button>
+                        <button type="button" class="category-chip" data-category="Number Plate"><i class="bi bi-car-front-fill"></i> Number Plate</button>
+                        <button type="button" class="category-chip" data-category="Mug Printing"><i class="bi bi-cup-hot-fill"></i> Mug Printing</button>
+                        <button type="button" class="category-chip" data-category="Wall Clock"><i class="bi bi-clock-fill"></i> Wall Clock</button>
+                        <button type="button" class="category-chip" data-category="3D Logo"><i class="bi bi-stars"></i> 3D Logo</button>
+                        <button type="button" class="category-chip" data-category="Acrylic Work"><i class="bi bi-gem"></i> Acrylic Work</button>
+                        <button type="button" class="category-chip" data-category="Printing"><i class="bi bi-printer-fill"></i> Printing</button>
+                        <button type="button" class="category-chip" data-category="Mix Work"><i class="bi bi-collection-fill"></i> Mix Work</button>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 catalog-products-heading">
+                    <h3 class="fw-bold m-0">Featured Products</h3>
+                    <div class="d-flex gap-2 flex-grow-1" style="max-width:460px">
+                        <input id="searchBox" class="form-control" type="search" placeholder="Search products, category or service..." aria-label="Search products">
+                        <button id="searchBtn" class="btn btn-brand text-nowrap" type="button"><i class="bi bi-search me-1"></i> Search</button>
+                    </div>
+                    <span class="badge bg-primary rounded-pill py-2 px-3">Global Quality</span>
+                </div>
+
+                <div class="row g-4" id="productGrid"></div>
+            </div>
+
+        </div>
+    </div>
+	
+<!-- Map Direction   -->
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f5f5f5;
+}
+
+.location-section{
+    max-width:1000px;
+    margin:50px auto;
+    padding:20px;
+    text-align:center;
+}
+
+.location-section h2{
+    margin-bottom:20px;
+    color:#333;
+}
+
+.map-container{
+    overflow:hidden;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+.map-container iframe{
+    width:100%;
+    height:450px;
+    border:0;
+}
+
+.directions-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:14px 30px;
+    background:#4285F4;
+    color:#fff;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:600;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.directions-btn:hover{
+    background:#3367D6;
+    transform:translateY(-2px);
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="container wrap d-flex align-items-center justify-content-between gap-3">
-<div class="brand fs-4"><i class="bi bi-printer-fill me-2"></i>Global Printing <small class="fs-6">Services &amp; Laser Hub · Admin</small></div>
-<a href="./" class="btn btn-outline-light btn-sm"><i class="bi bi-globe2 me-1"></i> View Website</a>
-</div></header>
-<main class="container wrap py-5">
-<section id="loginCard" class="card panel mx-auto p-4 p-md-5" style="max-width:480px">
-<div class="text-center mb-4"><div class="display-5 text-primary"><i class="bi bi-shield-lock"></i></div><h2 class="fw-bold mt-2">Admin Login</h2><p class="muted mb-0">Sign in to manage website images.</p></div>
-<form id="loginForm">
-<label class="form-label fw-semibold">Admin Email</label><input id="email" class="form-control mb-3" type="email" value="gbl.2star@gmail.com" required autocomplete="username">
-<label class="form-label fw-semibold">Password</label><input id="password" class="form-control mb-3" type="password" required autocomplete="current-password" placeholder="Enter your password">
-<button class="btn btn-brand w-100 py-2" type="submit"><i class="bi bi-box-arrow-in-right me-2"></i>Login</button>
-<div id="loginMsg" class="small mt-3 text-danger" role="alert"></div>
-</form>
-<p class="small muted text-center mt-3 mb-0">Only the authorized shop admin account can manage files.</p>
+
+<section class="location-section">
+    <h2>Find Us  Global Printing & Laser Hub </h2>
+
+    <div class="map-container">  
+        <iframe
+            src="https://maps.google.com/maps?q= 34.190305,72.505554 &z=15&output=embed"
+            allowfullscreen=""
+            loading="lazy">
+        </iframe>
+    </div>
+
+    <a
+        href="https://www.google.com/maps/dir/?api=1&destination=33.6844,73.0479"
+        target="_blank"
+        class="directions-btn">
+        📍 Get Directions
+    </a>
 </section>
 
-<section id="dashboard" class="hidden">
-<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-<div><h2 class="fw-bold mb-1">Website Media Manager</h2><p class="muted mb-0">Upload and remove images stored in Supabase.</p></div>
-<div class="d-flex gap-2"><button id="refreshBtn" class="btn btn-outline-secondary"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button><button id="logoutBtn" class="btn btn-outline-danger"><i class="bi bi-box-arrow-right me-1"></i>Logout</button></div>
-</div>
-<div class="row g-4 mb-4">
-<div class="col-lg-5"><div class="card panel p-4 h-100">
-<h5 class="fw-bold mb-3"><i class="bi bi-cloud-arrow-up text-primary me-2"></i>Upload Image</h5>
-<label class="form-label fw-semibold">Choose image file</label><input id="imageFile" type="file" class="form-control" accept="image/*">
-<label class="form-label fw-semibold mt-3">Image name (optional)</label><input id="imageName" class="form-control" placeholder="e.g. new-banner">
-<div class="form-text">Images are uploaded to the public website-images bucket.</div>
-<button id="uploadBtn" class="btn btn-brand w-100 mt-3"><i class="bi bi-upload me-2"></i>Upload Image</button>
-<div id="uploadMsg" class="small mt-3" role="status"></div>
-</div></div>
-<div class="col-lg-7"><div class="card panel p-4 h-100">
-<h5 class="fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2"></i>How this page works</h5>
-<ul class="mb-2">
-<li>Sign in using your shop admin email and password.</li>
-<li>Upload JPG, PNG or WEBP images.</li>
-<li>Copy an image's public URL to use it on the website.</li>
-<li>Delete only images you no longer need.</li>
-</ul>
-<div class="alert alert-info small mb-0"><strong>Banner control:</strong> After uploading an image, choose Banner 1–5 under its thumbnail and press “Set Banner”. The home page will then use that image automatically. Product editing will be added separately.</div>
-</div></div>
-</div>
 
-<div class="card panel p-4 mb-4">
- <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"><div><h5 class="fw-bold mb-1"><i class="bi bi-box-seam text-primary me-2"></i>Products Manager</h5><div class="small muted">Add, edit, update prices and remove products shown on the home page.</div></div><span id="productCount" class="badge text-bg-primary">Loading…</span></div>
- <form id="productForm" class="row g-3">
-  <input type="hidden" id="productId">
-  <div class="col-md-6"><label class="form-label fw-semibold">Product name</label><input id="productTitle" class="form-control" required placeholder="e.g. 3D Acrylic Number Plate"></div>
-  <div class="col-md-3"><label class="form-label fw-semibold">Price (Rs)</label><input id="productPrice" class="form-control" type="number" min="0" required></div>
-  <div class="col-md-3"><label class="form-label fw-semibold">Old price (optional)</label><input id="productOld" class="form-control" type="number" min="0"></div>
-  <div class="col-md-4"><label class="form-label fw-semibold">Badge (optional)</label><input id="productPromo" class="form-control" placeholder="New / Sale / Bestseller"></div>
-  <div class="col-md-8"><label class="form-label fw-semibold">Main image URL</label><input id="productImage" class="form-control" placeholder="Paste image URL from Uploaded Images"></div>
-  <div class="col-md-4"><label class="form-label fw-semibold">Detail image 1 URL</label><input id="productImage2" class="form-control" placeholder="Optional"></div>
-  <div class="col-md-4"><label class="form-label fw-semibold">Detail image 2 URL</label><input id="productImage3" class="form-control" placeholder="Optional"></div>
-  <div class="col-md-4"><label class="form-label fw-semibold">Detail image 3 URL</label><input id="productImage4" class="form-control" placeholder="Optional"></div>
-  <div class="col-12 d-flex gap-2 flex-wrap"><button class="btn btn-brand" type="submit"><i class="bi bi-save me-1"></i><span id="productSaveLabel">Save Product</span></button><button class="btn btn-outline-secondary" type="button" id="productCancel">Clear Form</button><span id="productMsg" class="small align-self-center"></span></div>
- </form><hr><div id="productsList" class="row g-3"><div class="col-12 muted">Loading products…</div></div>
-</div>
-<div class="card panel p-4">
-<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3"><div><h5 class="fw-bold mb-1">Uploaded Images</h5><div id="fileCount" class="small muted">Loading…</div></div></div>
-<div id="fileGrid" class="row g-3"><div class="col-12 muted">Please wait…</div></div>
-</div>
-</section>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = 'https://ctabngayaubcklmbwozq.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_eInmwInSTijUTLyCfT0y-A_XZ7JfmvB';
-const ADMIN_EMAIL = 'gbl.2star@gmail.com';
-const BUCKET = 'website-images';
-const { createClient } = supabase;
-const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-const $ = id => document.getElementById(id);
-function message(id,text,kind='muted'){ $(id).className='small mt-3 '+kind; $(id).textContent=text; }
-function safeName(s){return s.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70)||'image';}
-function showDashboard(){ $('loginCard').classList.add('hidden'); $('dashboard').classList.remove('hidden'); loadFiles(); loadProducts(); }
-async function checkSession(){
- const {data:{session}}=await db.auth.getSession();
- if(session && session.user.email?.toLowerCase()===ADMIN_EMAIL) showDashboard();
- else if(session) await db.auth.signOut();
-}
-$('loginForm').addEventListener('submit',async e=>{
- e.preventDefault(); $('loginMsg').textContent='Signing in…';
- const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
- if(error){$('loginMsg').textContent=error.message;return;}
- if(data.user.email?.toLowerCase()!==ADMIN_EMAIL){await db.auth.signOut();$('loginMsg').textContent='This account is not authorized.';return;}
- $('loginMsg').textContent='';showDashboard();
-});
-$('logoutBtn').addEventListener('click',async()=>{await db.auth.signOut();$('dashboard').classList.add('hidden');$('loginCard').classList.remove('hidden');$('password').value='';});
-$('refreshBtn').addEventListener('click',loadFiles);
-$('uploadBtn').addEventListener('click',async()=>{
- const file=$('imageFile').files[0]; if(!file){message('uploadMsg','Please choose an image first.','text-danger');return;}
- if(!file.type.startsWith('image/')){message('uploadMsg','Please select an image file.','text-danger');return;}
- $('uploadBtn').disabled=true;message('uploadMsg','Uploading…','text-primary');
- const base=safeName($('imageName').value.trim()||file.name.replace(/\.[^.]+$/,''));
- const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
- const path=Date.now()+'-'+base+'.'+ext;
- const {error}=await db.storage.from(BUCKET).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
- $('uploadBtn').disabled=false;
- if(error){message('uploadMsg','Upload failed: '+error.message,'text-danger');return;}
- $('imageFile').value='';$('imageName').value='';message('uploadMsg','Image uploaded successfully.','text-success');await loadFiles();
-});
+	
+<!-- About Global Printing Service  -->
+    <section id="about" class="container mt-5 pt-5">
+        <div class="bg-white rounded-4 p-5 shadow-sm text-center border border-light">
+            <div class="d-inline-flex align-items-center justify-content-center bg-light text-primary rounded-circle mb-4" style="width:80px; height:80px;">
+                <i class="bi bi-award-fill fs-1"></i>
+            </div>
+            <h2 class="fw-bold mb-3 text-dark">About Global Printing & Laser Hub</h2>
+            <p class="text-muted mx-auto fs-5" style="max-width: 800px; line-height: 1.8;">
+                Based in Swabi, Khyber Pakhtunkhwa, we are an industry leader providing premium quality printing and high-precision acrylic laser cutting services. We serve clients locally and internationally, ensuring state-of-the-art finishes, guaranteed satisfaction, and rapid turnaround times.
+            </p>
+        </div>
+    </section>
+	
+	
+	
+	
+<!-- Footer- Global Printing/  CEO/Owner  /Powered By -->
+    <footer class="mt-5 border-top py-5 bg-white">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-12 col-md-4">
+                    <a class="navbar-brand d-flex align-items-center gap-2 mb-4" href="#">
+                        <div class="logo-box" style="width:40px;height:40px;font-size:1rem;">GPL</div>
+                        <div class="fw-bold fs-5 text-dark">Global Printing & Laser Hub</div>
+                    </a>
+                    <p class="text-muted">Setting the global standard for custom printing  & acrylic products. Your vision, crafted with absolute precision.</p>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h5 class="fw-bold mb-4 text-dark">Our Services</h5>
+                    <ul class="list-unstyled text-muted">
+                        <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> Mug Printing</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> Number Plates </li>
+                        <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> 3D LED Signage</li>
+                        <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> 3D Number Plates </li>
+                        <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> Sublimation Printing </li>
+                        <li class="mb-2"><i class="bi bi-check2 text-primary me-2"></i> Employee Awards </li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h5 class="fw-bold mb-4 text-dark">Contact Leadership</h5>
+                    <ul class="list-unstyled text-muted">
+                        <li class="mb-3">
+                            <span class="d-block fw-bold text-dark">CEO / Owner: MUHAMMAD ALI</span>
+                            <a href="https://wa.me/923139781520" class="text-decoration-none text-success"><i class="bi bi-whatsapp"></i> +92 313 9781520</a>
+                        </li>
+                        <li class="mb-3">
+                            <span class="d-block fw-bold text-dark">Managing Director: MURAD ALI</span>
+                            <a href="https://wa.me/923438236208" class="text-decoration-none text-success"><i class="bi bi-whatsapp"></i> +92 343 8236208</a>
+                        </li>
+                        <li><i class="bi bi-envelope-at me-2"></i> gbl.2star@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
 
-const DEFAULT_PRODUCTS = [
+            <div class="text-center mt-5">
+                <h6 class="text-muted text-uppercase fw-bold mb-3" style="font-size: 12px; letter-spacing: 1px;">Global Visitors</h6>
+                <a href="https://www.hitwebcounter.com" target="_blank">
+                    <img src="https://hitwebcounter.com/counter/counter.php?page=21434718&style=0001&nbdigits=5&type=page&initCount=0" alt="counter" class="rounded shadow-sm">
+                </a>
+            </div>
+
+            <div class="text-center text-muted small mt-5 pt-4 border-top">
+                Powered by Muhammad Ali SST-IT. All rights reserved &copy; 2026.
+            </div>
+        </div>
+    </footer>
+	
+	
+	<!-- F  -->
+
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 16px; overflow: hidden;">
+                <div class="modal-header border-0 bg-light p-4">
+                    <h4 class="modal-title fw-bold text-dark" id="modalTitle"></h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 p-md-5">
+                    <div class="row g-5">
+                        <div class="col-12 col-lg-7">
+                            <div class="position-relative mb-4 bg-light rounded-4 border p-2 text-center" style="height:450px; display:flex; align-items:center; justify-content:center;">
+                                <img id="modalMainImg" class="img-fluid rounded" style="max-height:100%; max-width:100%; object-fit:contain;" onerror="this.src='https://placehold.co/800x600/f8fafc/a0aec0?text=Product+Image'">
+                            </div>
+                            
+                            <div class="d-flex justify-content-center gap-3" id="modalThumbs"></div>
+                        </div>
+                        
+                        <div class="col-12 col-lg-5 d-flex flex-column">
+                            <span class="badge bg-success mb-2 align-self-start py-2 px-3 rounded-pill"><i class="bi bi-check-circle-fill"></i> In Stock & Ready to Ship</span>
+                            <h1 class="price-tag mb-4 fs-1" id="modalPrice"></h1>
+                            
+                            <h5 class="fw-bold mb-3">Product Description</h5>
+                            <p class="text-muted mb-4" id="modalDescription" style="line-height: 1.7;">
+                                Product details and customization information will appear here.
+                            </p>
+                            
+                            <hr class="my-4">
+                            
+                            <div class="mt-auto bg-light p-4 rounded-4 border">
+                                <h6 class="fw-bold mb-3">Ready to purchase?</h6>
+                                <a id="modalOrderBtn" class="btn btn-success w-100 py-3 fw-bold fs-5 shadow-sm rounded-3 d-flex align-items-center justify-content-center gap-2" target="_blank">
+                                    <i class="bi bi-whatsapp fs-4"></i> Place Order via WhatsApp
+                                </a>
+                                <p class="text-center text-muted small mt-3 mb-0"><i class="bi bi-clock-history"></i> Our team usually responds within 15 minutes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Load banner assignments saved from the admin panel
+    (async function loadManagedBanners(){
+      const configUrl='https://ctabngayaubcklmbwozq.supabase.co/storage/v1/object/public/website-images/site-config.json? t='+Date.now();
+      try{
+        const response=await fetch(configUrl.replace('? t=','?t='));
+        if(!response.ok)return;
+        const config=await response.json();
+        [1,2,3,4,5].forEach(n=>{
+          const file=config?.banners?.[String(n)];
+          const slide=document.querySelectorAll('#mainSlider .carousel-item')[n-1];
+          if(file && slide){
+            const img=slide.querySelector('img');
+            if(img)img.src='https://ctabngayaubcklmbwozq.supabase.co/storage/v1/object/public/website-images/'+encodeURIComponent(file).replace(/%2F/g,'/');
+          }
+        });
+      }catch(error){console.warn('Managed banners could not be loaded:',error);}
+    })();
+    </script>
+
+    <script>
+        const WHATSAPP_NUMBER = '923438236208';
+        
+        // Helper function for placeholders for consistent 3-view display
+        const getPlaceholder = (view) => `https://placehold.co/400x300/e2e8f0/4a5568?text=${encodeURIComponent(view)}`;
+		
+		
+		
+
+        // Updated Products Array: Added promotional tags and ensured ALL products have 3 image views.
+		
+		//Image updataion
+        const PRODUCTS = [
             { id: 1, title: 'Number Plate – S-1',         price: 300, old: 350, promo: 'Sale', img: 'assets/products/pro1/1.jpeg', imgs: ['assets/products/pro1/2.jpeg','assets/products/pro1/3.jpeg','assets/products/pro1/4.jpeg'] },
             { id: 2, title: 'Acrylic Number Plate – S-2', price: 500, old: 550, promo: 'Bestseller', img: 'assets/products/pro2/1.jpeg', imgs: ['assets/products/pro2/2.jpeg','assets/products/pro2/3.jpeg','assets/products/pro2/4.jpeg'] },
             { id: 3, title: 'Acrylic Number Plate – S-3', price: 550, old: 600, img: 'assets/products/pro3/1.jpeg', imgs: ['assets/products/pro3/2.jpeg','assets/products/pro3/3.jpeg','assets/products/pro3/4.jpeg'] },
-            
-			{ id: 4, title: 'Acrylic Number Plate – S-4', price: 750, old: 800, img: 'assets/products/pro4/1.jpeg', imgs: ['assets/products/pro4/2.jpeg','assets/products/pro4/3.jpeg','assets/products/pro4/4.jpeg'] },
+            { id: 4, title: 'Acrylic Number Plate – S-4', price: 750, old: 800, img: 'assets/products/pro4/1.jpeg', imgs: ['assets/products/pro4/2.jpeg','assets/products/pro4/3.jpeg','assets/products/pro4/4.jpeg'] },
+			
 			{ id: 5, title: 'Number Plate – S-1',         price: 300, old: 350, promo: 'Sale', img: 'assets/products/pro1/1.jpeg', imgs: ['assets/products/pro1/2.jpeg','assets/products/pro1/3.jpeg','assets/products/pro1/4.jpeg'] },
 			{ id: 6, title: 'Acrylic Number Plate – S-5', price: 700, old: 750, promo: 'New', img: 'assets/products/pro6/1.jpeg', imgs: ['assets/products/pro6/2.jpeg','assets/products/pro6/3.jpeg','assets/products/pro6/4.jpeg'] },
-			
 			{ id: 7, title: 'Acrylic Number Plate – S-5', price: 600, old: 600, promo: 'New', img: 'assets/products/pro7/1.jpeg', imgs: ['assets/products/pro7/2.jpeg','assets/products/pro7/3.jpeg','assets/products/pro7/4.jpeg'] },
 			{ id: 8, title: 'Acrylic Number Plate – S-5', price: 650, old: 700, promo: 'New', img: 'assets/products/pro8/1.jpeg', imgs: ['assets/products/pro8/2.jpeg','assets/products/pro8/3.jpeg','assets/products/pro8/4.jpeg'] },
-			{ id: 9, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro9/1.jpeg', imgs: ['assets/products/pro9/2.jpeg','assets/products/pro9/3.jpeg','assets/products/pro9/4.jpeg'] },
 			
+			{ id: 9, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro9/1.jpeg', imgs: ['assets/products/pro9/2.jpeg','assets/products/pro9/3.jpeg','assets/products/pro9/4.jpeg'] },
 			{ id: 10, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro10/1.jpeg', imgs: ['assets/products/pro10/2.jpeg','assets/products/pro10/3.jpeg','assets/products/pro10/4.jpeg'] },
 			{ id: 11, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro11/1.jpeg', imgs: ['assets/products/pro11/2.jpeg','assets/products/pro11/3.jpeg','assets/products/pro11/4.jpeg'] },
 			{ id: 12, title: 'Acrylic Number Plate – S-5', price: 300, old: 450, promo: 'New', img: 'assets/products/pro12/1.jpeg', imgs: ['assets/products/pro12/2.jpeg','assets/products/pro12/3.jpeg','assets/products/pro12/4.jpeg'] },
@@ -142,77 +979,222 @@ const DEFAULT_PRODUCTS = [
             { id: 13, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro13/1.jpeg', imgs: ['assets/products/pro10/2.jpeg','assets/products/pro10/3.jpeg','assets/products/pro10/4.jpeg'] },
 			{ id: 14, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro14/1.jpeg', imgs: ['assets/products/pro11/2.jpeg','assets/products/pro11/3.jpeg','assets/products/pro11/4.jpeg'] },
 			{ id: 15, title: 'Acrylic Number Plate – S-5', price: 300, old: 450, promo: 'New', img: 'assets/products/pro15/1.jpeg', imgs: ['assets/products/pro12/2.jpeg','assets/products/pro12/3.jpeg','assets/products/pro12/4.jpeg'] },
-
             { id: 16, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro16/1.jpeg', imgs: ['assets/products/pro10/2.jpeg','assets/products/pro10/3.jpeg','assets/products/pro10/4.jpeg'] },
+			
 			{ id: 17, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro17/1.jpeg', imgs: ['assets/products/pro11/2.jpeg','assets/products/pro11/3.jpeg','assets/products/pro11/4.jpeg'] },
 			{ id: 18, title: 'Acrylic Number Plate – S-5', price: 300, old: 450, promo: 'New', img: 'assets/products/pro18/1.jpeg', imgs: ['assets/products/pro12/2.jpeg','assets/products/pro12/3.jpeg','assets/products/pro12/4.jpeg'] },
+			{ id: 19, title: 'Acrylic Number Plate – S-5', price: 500, old: 550, promo: 'New', img: 'assets/products/pro17/1.jpeg', imgs: ['assets/products/pro11/2.jpeg','assets/products/pro11/3.jpeg','assets/products/pro11/4.jpeg'] },
+			{ id: 20, title: 'Acrylic Number Plate – S-5', price: 300, old: 450, promo: 'New', img: 'assets/products/pro18/1.jpeg', imgs: ['assets/products/pro12/2.jpeg','assets/products/pro12/3.jpeg','assets/products/pro12/4.jpeg'] },
+
 
 			
         ];
-let managedProducts = [];
-async function saveSiteConfig(config){const blob=new Blob([JSON.stringify(config,null,2)],{type:'application/json'});return await db.storage.from(BUCKET).upload('site-config.json',blob,{upsert:true,contentType:'application/json',cacheControl:'0'});}
-async function loadProducts(){ $('productsList').innerHTML='<div class="col-12 muted">Loading products…</div>';const config=await readSiteConfig();managedProducts=Array.isArray(config.products)?config.products:DEFAULT_PRODUCTS.map(p=>({...p}));renderAdminProducts();}
-function renderAdminProducts(){
- $('productCount').textContent=managedProducts.length+' products';const root=$('productsList');root.innerHTML='';
- if(!managedProducts.length){root.innerHTML='<div class="col-12 muted">No products yet. Add your first product above.</div>';return;}
- managedProducts.forEach(p=>{const col=document.createElement('div');col.className='col-12 col-md-6 col-xl-4';const card=document.createElement('div');card.className='border rounded-3 p-3 h-100 bg-white d-flex gap-3';const img=document.createElement('img');img.src=p.img||'';img.alt=p.title;img.style='width:96px;height:96px;object-fit:cover;border-radius:10px;background:#eef2f6';const info=document.createElement('div');info.className='flex-grow-1 min-w-0';const name=document.createElement('div');name.className='fw-bold text-break';name.textContent=p.title;const price=document.createElement('div');price.className='small text-primary fw-semibold';price.textContent='Rs '+Number(p.price||0).toLocaleString('en-PK');const badge=document.createElement('div');badge.className='small muted';badge.textContent=p.promo||'No badge';const actions=document.createElement('div');actions.className='d-flex gap-2 mt-2';const edit=document.createElement('button');edit.className='btn btn-sm btn-outline-primary';edit.textContent='Edit';edit.onclick=()=>editProduct(p.id);const del=document.createElement('button');del.className='btn btn-sm btn-outline-danger';del.textContent='Delete';del.onclick=()=>deleteProduct(p.id);actions.append(edit,del);info.append(name,price,badge,actions);card.append(img,info);col.append(card);root.append(col);});
-}
-function editProduct(id){const p=managedProducts.find(x=>String(x.id)===String(id));if(!p)return;$('productId').value=p.id;$('productTitle').value=p.title||'';$('productPrice').value=p.price??'';$('productOld').value=p.old??'';$('productPromo').value=p.promo||'';$('productImage').value=p.img||'';const imgs=p.imgs||[];$('productImage2').value=imgs[0]||'';$('productImage3').value=imgs[1]||'';$('productImage4').value=imgs[2]||'';$('productSaveLabel').textContent='Update Product';$('productTitle').focus();}
-$('productCancel').addEventListener('click',()=>{$('productForm').reset();$('productId').value='';$('productSaveLabel').textContent='Save Product';$('productMsg').textContent='';});
-$('productForm').addEventListener('submit',async e=>{e.preventDefault();const title=$('productTitle').value.trim(),img=$('productImage').value.trim();if(!title){$('productMsg').textContent='Enter a product name.';return;}if(!img){$('productMsg').textContent='Add a main image URL. Upload an image below and copy its URL.';return;}const oldId=$('productId').value;const p={id:oldId?Number(oldId):Math.max(0,...managedProducts.map(x=>Number(x.id)||0))+1,title,price:Number($('productPrice').value),old:$('productOld').value?Number($('productOld').value):0,promo:$('productPromo').value.trim(),img,imgs:[$('productImage2').value.trim(),$('productImage3').value.trim(),$('productImage4').value.trim()].filter(Boolean)};if(!p.imgs.length)p.imgs=[img];if(oldId)managedProducts=managedProducts.map(x=>String(x.id)===String(oldId)?p:x);else managedProducts.push(p);$('productMsg').textContent='Saving…';const config=await readSiteConfig();config.products=managedProducts;const {error}=await saveSiteConfig(config);if(error){$('productMsg').textContent='Save failed: '+error.message;return;}$('productMsg').textContent='Saved! Refresh the website to see changes.';$('productForm').reset();$('productId').value='';$('productSaveLabel').textContent='Save Product';renderAdminProducts();});
-async function deleteProduct(id){const p=managedProducts.find(x=>String(x.id)===String(id));if(!p||!confirm('Delete product "'+p.title+'"?'))return;const next=managedProducts.filter(x=>String(x.id)!==String(id));const config=await readSiteConfig();config.products=next;const {error}=await saveSiteConfig(config);if(error){alert('Could not delete: '+error.message);return;}managedProducts=next;renderAdminProducts();}
 
-async function readSiteConfig(){
- const {data,error}=await db.storage.from(BUCKET).download('site-config.json');
- if(error)return {banners:{}};
- try{return JSON.parse(await data.text());}catch(e){return {banners:{}};}
-}
-async function assignBanner(fileName,slot,button){
- if(!slot)return;
- button.disabled=true;button.textContent='Saving…';
- const config=await readSiteConfig();
- config.banners=config.banners||{};
- config.banners[slot]=fileName;
- const blob=new Blob([JSON.stringify(config,null,2)],{type:'application/json'});
- const {error}=await db.storage.from(BUCKET).upload('site-config.json',blob,{upsert:true,contentType:'application/json',cacheControl:'0'});
- button.disabled=false;button.textContent='Set Banner';
- if(error){message('uploadMsg','Could not save banner setting: '+error.message,'text-danger');return;}
- message('uploadMsg','Banner '+slot+' updated. Refresh the home page to see the change.','text-success');
-}
-async function loadFiles(){
- $('fileGrid').innerHTML='<div class="col-12 muted">Loading images…</div>';
- const {data,error}=await db.storage.from(BUCKET).list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});
- if(error){$('fileGrid').innerHTML='<div class="col-12 text-danger">Could not load images: '+error.message+'</div>';return;}
- const files=(data||[]).filter(f=>f.name && !f.name.startsWith('.') && f.name!=='site-config.json');
- $('fileCount').textContent=files.length+' image(s) in the bucket root';
- if(!files.length){$('fileGrid').innerHTML='<div class="col-12 muted">No images uploaded yet.</div>';return;}
- $('fileGrid').innerHTML='';
- files.forEach(file=>{
-  const {data:pub}=db.storage.from(BUCKET).getPublicUrl(file.name);
-  const col=document.createElement('div');col.className='col-12 col-sm-6 col-lg-4 col-xl-3';
-  const card=document.createElement('div');card.className='file-card';
-  const img=document.createElement('img');img.src=pub.publicUrl;img.alt=file.name;
-  const body=document.createElement('div');body.className='p-3';
-  const title=document.createElement('div');title.className='fw-semibold small text-break mb-2';title.textContent=file.name;
-  const url=document.createElement('input');url.className='form-control form-control-sm mb-2';url.value=pub.publicUrl;url.readOnly=true;
-  const actions=document.createElement('div');actions.className='d-flex gap-2';
-  const copy=document.createElement('button');copy.className='btn btn-sm btn-outline-primary flex-fill';copy.innerHTML='<i class="bi bi-clipboard me-1"></i>Copy URL';copy.onclick=async()=>{await navigator.clipboard.writeText(pub.publicUrl);copy.textContent='Copied';};
-  const del=document.createElement('button');del.className='btn btn-sm btn-outline-danger';del.innerHTML='<i class="bi bi-trash"></i>';del.title='Delete image';del.onclick=async()=>{
-   if(!confirm('Delete '+file.name+'? This cannot be undone.'))return;
-   del.disabled=true;const {error}=await db.storage.from(BUCKET).remove([file.name]);
-   if(error){alert('Delete failed: '+error.message);del.disabled=false;}else await loadFiles();
-  };
-  actions.append(copy,del);
-  const bannerRow=document.createElement('div');bannerRow.className='d-flex gap-2 mt-2';
-  const bannerSelect=document.createElement('select');bannerSelect.className='form-select form-select-sm';
-  bannerSelect.innerHTML='<option value="">Choose banner…</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'">Banner '+n+'</option>').join('');
-  const setBanner=document.createElement('button');setBanner.className='btn btn-sm btn-brand text-nowrap';setBanner.textContent='Set Banner';
-  setBanner.onclick=()=>assignBanner(file.name,bannerSelect.value,setBanner);
-  bannerRow.append(bannerSelect,setBanner);
-  body.append(title,url,actions,bannerRow);card.append(img,body);col.append(card);$('fileGrid').append(col);
- });
-}
-checkSession();
-</script>
+        function fmt(n) {
+            return 'Rs ' + n.toLocaleString('en-PK');
+        }
+
+        // Categories shared with the Admin Panel.
+        const PRODUCT_CATEGORIES = [
+            'Shields Award', 'Number Plate', 'Mug Printing', 'Wall Clock',
+            '3D Logo', 'Acrylic Work', 'Printing', 'Mix Work'
+        ];
+
+        function getProductCategory(product) {
+            const raw = String(product.category || product.type || product.service || '').trim().toLowerCase();
+            const title = String(product.title || '').toLowerCase();
+            const value = raw || title;
+            if (value.includes('shield') || value.includes('award') || value.includes('trophy') || value.includes('glass award')) return 'Shields Award';
+            if (value.includes('number plate') || value.includes('numberplate') || value.includes('number-plate')) return 'Number Plate';
+            if (value.includes('mug')) return 'Mug Printing';
+            if (value.includes('clock')) return 'Wall Clock';
+            if (value.includes('3d logo') || value.includes('logo')) return '3D Logo';
+            if (value.includes('acrylic')) return 'Acrylic Work';
+            if (value.includes('print') || value.includes('flex') || value.includes('photocopy')) return 'Printing';
+            if (value.includes('mix') || value.includes('misc')) return 'Mix Work';
+            return 'Mix Work';
+        }
+
+        function addEmptyCategorySlots(products) {
+            const result = products.map(p => ({
+                ...p,
+                category: PRODUCT_CATEGORIES.includes(p.category) ? p.category : getProductCategory(p),
+                imgs: (Array.isArray(p.imgs) ? p.imgs : []).slice(0, 7)
+            }));
+            PRODUCT_CATEGORIES.forEach(category => {
+                let existingSlots = result.filter(p => p.isPlaceholder && p.category === category).length;
+                const slug = category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                for (let n = 1; existingSlots < 10; n++) {
+                    const slotId = `slot-${slug}-${String(n).padStart(2, '0')}`;
+                    if (result.some(p => String(p.id) === slotId)) continue;
+                    result.push({
+                        id: slotId,
+                        title: `${category} – Product Slot ${String(n).padStart(2, '0')}`,
+                        category, price: 0, old: 0, promo: '',
+                        description: 'Add product details from the Admin Panel.',
+                        img: '', imgs: [], isPlaceholder: true
+                    });
+                    existingSlots++;
+                }
+            });
+            return result;
+        }
+
+        let selectedCategory = 'all';
+
+        function applyProductFilters() {
+            const searchInput = document.getElementById('searchBox');
+            const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            const filtered = PRODUCTS.filter(product => {
+                const matchesCategory = selectedCategory === 'all'
+                    ? !product.isPlaceholder
+                    : getProductCategory(product) === selectedCategory;
+                const matchesSearch = !q ||
+                    String(product.title || '').toLowerCase().includes(q) ||
+                    String(product.category || '').toLowerCase().includes(q);
+                return matchesCategory && matchesSearch;
+            });
+            renderProducts(filtered);
+        }
+
+        document.querySelectorAll('#categoryFilters [data-category]').forEach(button => {
+            button.addEventListener('click', () => {
+                selectedCategory = button.dataset.category;
+                document.querySelectorAll('#categoryFilters .category-chip').forEach(item => {
+                    item.classList.toggle('active', item === button);
+                });
+                applyProductFilters();
+            });
+        });
+
+        function renderProducts(list) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                grid.innerHTML = '<div class="col-12 text-center text-muted py-5"><i class="bi bi-search fs-1"></i><br>No products found matching your search.</div>';
+                return;
+            }
+
+            list.forEach(p => {
+                const div = document.createElement('div');
+                div.className = 'col-12 col-sm-6 col-lg-3 col-xl-3';
+                const badgeHtml = p.promo ? `<span class="promo-badge">${p.promo}</span>` : '';
+                if (p.isPlaceholder) {
+                    div.innerHTML = `
+                        <div class="card h-100 product-card product-empty-card d-flex flex-column">
+                            <div class="product-placeholder-image">
+                                <i class="bi bi-cloud-arrow-up"></i>
+                                <span>Product image will appear here</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <span class="empty-slot-label"><i class="bi bi-pencil-square me-1"></i>Ready for your product</span>
+                                <h5 class="card-title fw-bold text-dark">${p.title}</h5>
+                                <div class="mb-3 mt-2"><span class="price-tag">${fmt(0)}</span></div>
+                                <div class="small text-muted mt-auto">Add image, name and price from Admin Panel.</div>
+                            </div>
+                        </div>`;
+                } else {
+                    div.innerHTML = `
+                        <div class="card h-100 product-card d-flex flex-column">
+                            ${badgeHtml}
+                            <img src="${p.img || getPlaceholder(p.title)}" class="card-img-top" alt="${p.title}" onerror="this.src='${getPlaceholder(p.title)}'">
+                            <div class="card-body d-flex flex-column border-top bg-light">
+                                <h5 class="card-title fw-bold text-truncate text-dark" title="${p.title}">${p.title}</h5>
+                                <div class="mb-4 mt-2 d-flex align-items-center">
+                                    <span class="price-tag">${fmt(p.price)}</span>
+                                    ${p.old ? `<span class="text-decoration-line-through text-muted ms-3 small">${fmt(p.old)}</span>` : ''}
+                                </div>
+                                <button class="btn btn-brand w-100 mt-auto view-btn shadow-sm"><i class="bi bi-eye me-2"></i> Quick View</button>
+                            </div>
+                        </div>`;
+                    div.querySelector('.view-btn').addEventListener('click', () => openModal(p));
+                }
+                grid.appendChild(div);
+            });
+        }
+
+        function openModal(p) {
+            document.getElementById('modalTitle').innerText = p.title;
+            document.getElementById('modalPrice').innerText = fmt(p.price);
+            
+            const mainImg = document.getElementById('modalMainImg');
+            const thumbsContainer = document.getElementById('modalThumbs');
+            thumbsContainer.innerHTML = '';
+
+            // Use the main image and any optional detail images.
+            const detailImages = [p.img, ...(Array.isArray(p.imgs) ? p.imgs : [])].filter(Boolean).slice(0, 8);
+            mainImg.src = detailImages[0] || getPlaceholder(p.title);
+
+            // Render available thumbnails.
+            detailImages.forEach(src => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'thumb-wrapper';
+                wrapper.style.width = '100px'; 
+                wrapper.innerHTML = `
+                    <img src="${src}" class="thumb-img" onerror="this.src='${getPlaceholder('Missing')}'">
+                    <div class="thumb-icon"><i class="bi bi-zoom-in"></i></div>
+                `;
+                
+                wrapper.onclick = function() {
+                    // Remove active state from all
+                    document.querySelectorAll('.thumb-wrapper').forEach(el => el.classList.remove('active'));
+                    // Add active state to clicked
+                    wrapper.classList.add('active');
+                    // Change main image
+                    mainImg.src = src;
+                };
+                
+                thumbsContainer.appendChild(wrapper);
+            });
+
+            // Make first thumb active by default
+            if(thumbsContainer.firstChild) {
+                thumbsContainer.firstChild.classList.add('active');
+            }
+
+            // Construct WhatsApp Order Message
+            const msg = encodeURIComponent(`Hello Global Printing,\n\nI am interested in purchasing:\n*Product:* ${p.title}\n*Price:* ${fmt(p.price)}\n\nPlease provide me with more details on customization and delivery.\n\nThank you.`);
+            document.getElementById('modalOrderBtn').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+            // Show Modal
+            const modal = new bootstrap.Modal(document.getElementById('productModal'));
+            modal.show();
+        }
+
+        // Load products managed from the admin panel; keep built-in products as fallback.
+        async function loadManagedProducts() {
+            let sourceProducts = PRODUCTS.slice();
+            try {
+                const response = await fetch('https://ctabngayaubcklmbwozq.supabase.co/storage/v1/object/public/website-images/site-config.json?t=' + Date.now());
+                if (response.ok) {
+                    const config = await response.json();
+                    if (Array.isArray(config.products)) sourceProducts = config.products;
+                }
+            } catch (error) {
+                console.warn('Could not load admin-managed products; showing built-in products.', error);
+            }
+            const readyProducts = addEmptyCategorySlots(sourceProducts);
+            PRODUCTS.splice(0, PRODUCTS.length, ...readyProducts);
+            applyProductFilters();
+        }
+        loadManagedProducts();
+
+        // Search works together with the selected category.
+        const searchBtn = document.getElementById('searchBtn');
+        const searchBox = document.getElementById('searchBox');
+        if (searchBtn && searchBox) {
+            searchBtn.addEventListener('click', applyProductFilters);
+            searchBox.addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    applyProductFilters();
+                }
+            });
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+	
 </body>
 </html>
