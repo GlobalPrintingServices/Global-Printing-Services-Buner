@@ -1155,7 +1155,29 @@ body{
                 if (response.ok) {
                     const config = await response.json();
                     if (Array.isArray(config.products)) sourceProducts = config.products;
-                    if (config.logo) { ['navLogoImg','footerLogoImg'].forEach(id=>{const el=document.getElementById(id);if(el){el.src=config.logo;el.style.display='block';}}); ['navLogoText','footerLogoText'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';}); }
+                    // Admin stores the logo as a Storage object name, not as a complete URL.
+                    // Convert that object name into its public Supabase Storage URL before displaying it.
+                    if (config.logo) {
+                        const logoValue = String(config.logo).trim();
+                        const logoUrl = /^https?:\/\//i.test(logoValue)
+                            ? logoValue
+                            : 'https://ctabngayaubcklmbwozq.supabase.co/storage/v1/object/public/website-images/' + logoValue.split('/').map(encodeURIComponent).join('/');
+                        ['navLogoImg','footerLogoImg'].forEach(id=>{
+                            const img=document.getElementById(id);
+                            if(!img) return;
+                            img.onload=()=>{
+                                img.style.display='block';
+                                const fallback=document.getElementById(id==='navLogoImg'?'navLogoText':'footerLogoText');
+                                if(fallback) fallback.style.display='none';
+                            };
+                            img.onerror=()=>{
+                                img.style.display='none';
+                                const fallback=document.getElementById(id==='navLogoImg'?'navLogoText':'footerLogoText');
+                                if(fallback) fallback.style.display='inline';
+                            };
+                            img.src=logoUrl + (logoUrl.includes('?') ? '&' : '?') + 'v=' + Date.now();
+                        });
+                    }
                 }
             } catch (error) {
                 console.warn('Could not load admin-managed products; showing built-in products.', error);
