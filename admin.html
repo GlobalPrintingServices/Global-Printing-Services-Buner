@@ -7,12 +7,12 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <style>
-:root{--navy:#123b63;--gold:#e6b84a;--ink:#243247;--muted:#6b7788}
-body{background:#f3f6fb;color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}
-.top{background:linear-gradient(110deg,#0b2946,#174e7b,#123b63);color:white;padding:22px 0}
+:root{--navy:#1769aa;--gold:#8bbde8;--ink:#243247;--muted:#6b7788}
+body{background:#f1f6fb;color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif}
+.top{background:linear-gradient(110deg,#0d4778,#1769aa,#2d83bd);color:white;padding:22px 0}
 .brand{font-weight:800}.brand small{display:block;font-weight:400;opacity:.8}
 .wrap{max-width:1200px}.panel{border:1px solid #e4eaf1;border-radius:18px;box-shadow:0 10px 35px rgba(15,40,70,.08)}
-.btn-brand{background:linear-gradient(110deg,#123b63,#1d6394);color:#fff;border:0}.btn-brand:hover{background:#0b2946;color:#fff}
+.btn-brand{background:linear-gradient(110deg,#1769aa,#2d83bd);color:#fff;border:0}.btn-brand:hover{background:#0b2946;color:#fff}
 .form-control,.form-select{border-radius:10px;padding:10px}.muted{color:var(--muted)}
 .hidden{display:none!important}.product-admin-card{border:1px solid #e4eaf1;border-radius:13px;background:white;padding:12px;height:100%}
 .product-admin-card img{width:86px;height:86px;object-fit:contain;background:#f0f4f8;border-radius:9px}
@@ -45,10 +45,14 @@ body{background:#f3f6fb;color:var(--ink);font-family:Inter,system-ui,Arial,sans-
 
 <div class="row g-4 mb-4">
 <div class="col-lg-5"><div class="card panel p-4 h-100">
-<h5 class="fw-bold mb-3"><i class="bi bi-cloud-arrow-up text-primary me-2"></i>Upload Image</h5>
-<label class="form-label fw-semibold">Choose image file</label><input id="imageFile" type="file" class="form-control" accept="image/*">
-<label class="form-label fw-semibold mt-3">Image name (optional)</label><input id="imageName" class="form-control" placeholder="e.g. wall-clock-01">
-<button id="uploadBtn" class="btn btn-brand w-100 mt-3"><i class="bi bi-upload me-2"></i>Upload Image</button>
+<h5 class="fw-bold mb-3"><i class="bi bi-cloud-arrow-up text-primary me-2"></i>Upload Images & Videos</h5>
+<label class="form-label fw-semibold">Choose image or product video</label><input id="imageFile" type="file" class="form-control" accept="image/*,video/mp4,video/webm,video/ogg">
+<label class="form-label fw-semibold mt-3">File name (optional)</label><input id="imageName" class="form-control" placeholder="e.g. wall-clock-01 or product-demo">
+<button id="uploadBtn" class="btn btn-brand w-100 mt-3"><i class="bi bi-upload me-2"></i>Upload File</button>
+<hr class="my-4"><h6 class="fw-bold"><i class="bi bi-image me-2 text-primary"></i>Website Logo</h6>
+<label class="form-label fw-semibold">Upload / change your shop logo</label><input id="logoFile" type="file" class="form-control" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+<div class="small muted mt-2">Logo will appear in the website header and footer.</div>
+<button id="logoUploadBtn" class="btn btn-outline-primary w-100 mt-2"><i class="bi bi-cloud-arrow-up me-2"></i>Upload & Set Logo</button><div id="logoMsg" class="small mt-2" role="status"></div>
 <div id="uploadMsg" class="small mt-3" role="status"></div>
 </div></div>
 <div class="col-lg-7"><div class="card panel p-4 h-100">
@@ -67,21 +71,17 @@ body{background:#f3f6fb;color:var(--ink);font-family:Inter,system-ui,Arial,sans-
 </div>
 <form id="productForm" class="row g-3">
 <input type="hidden" id="productId">
-<div class="col-md-4"><label class="form-label fw-semibold">Choose product category</label><select id="productCategory" class="form-select" required></select><div class="form-text">Select where this product should appear, e.g. Wall Clock or Number Plate.</div></div>
+<div class="col-md-4"><label class="form-label fw-semibold">Category</label><select id="productCategory" class="form-select" required></select></div>
 <div class="col-md-5"><label class="form-label fw-semibold">Product name</label><input id="productTitle" class="form-control" required placeholder="e.g. 3D Acrylic Number Plate"></div>
 <div class="col-md-3"><label class="form-label fw-semibold">Price (Rs)</label><input id="productPrice" class="form-control" type="number" min="0" required value="0"></div>
 <div class="col-md-3"><label class="form-label fw-semibold">Old price (optional)</label><input id="productOld" class="form-control" type="number" min="0"></div>
 <div class="col-md-3"><label class="form-label fw-semibold">Badge (optional)</label><input id="productPromo" class="form-control" placeholder="New / Sale / Bestseller"></div>
 <div class="col-md-6"><label class="form-label fw-semibold">Main image URL</label><input id="productImage" class="form-control" required placeholder="Paste URL from Uploaded Images"></div>
-<div class="col-12"><div class="d-flex align-items-center justify-content-between flex-wrap gap-2"><label class="form-label fw-semibold mb-0">Additional product photos (maximum 7)</label><span class="badge text-bg-warning">Maximum 8 photos total, including main image</span></div></div>
-<div class="col-md-4"><label class="form-label small">Additional image 1 URL</label><input id="productImage2" class="form-control product-extra-image" placeholder="Optional"></div>
-<div class="col-md-4"><label class="form-label small">Additional image 2 URL</label><input id="productImage3" class="form-control product-extra-image" placeholder="Optional"></div>
-<div class="col-md-4"><label class="form-label small">Additional image 3 URL</label><input id="productImage4" class="form-control product-extra-image" placeholder="Optional"></div>
-<div class="col-md-4"><label class="form-label small">Additional image 4 URL</label><input id="productImage5" class="form-control product-extra-image" placeholder="Optional"></div>
-<div class="col-md-4"><label class="form-label small">Additional image 5 URL</label><input id="productImage6" class="form-control product-extra-image" placeholder="Optional"></div>
-<div class="col-md-4"><label class="form-label small">Additional image 6 URL</label><input id="productImage7" class="form-control product-extra-image" placeholder="Optional"></div>
-<div class="col-md-4"><label class="form-label small">Additional image 7 URL</label><input id="productImage8" class="form-control product-extra-image" placeholder="Optional"></div>
-<div class="col-12"><label class="form-label fw-semibold">Product description</label><textarea id="productDescription" class="form-control" rows="2" placeholder="Write product details, size, material or customization options"></textarea></div>
+<div class="col-md-4"><label class="form-label fw-semibold">Detail image 1 URL</label><input id="productImage2" class="form-control" placeholder="Optional"></div>
+<div class="col-md-4"><label class="form-label fw-semibold">Detail image 2 URL</label><input id="productImage3" class="form-control" placeholder="Optional"></div>
+<div class="col-md-4"><label class="form-label fw-semibold">Detail image 3 URL</label><input id="productImage4" class="form-control" placeholder="Optional"></div>
+<div class="col-md-8"><label class="form-label fw-semibold">Product video URL (optional)</label><input id="productVideo" class="form-control" placeholder="Paste uploaded MP4/WebM video URL"></div>
+        <div class="col-12"><label class="form-label fw-semibold">Product description</label><textarea id="productDescription" class="form-control" rows="2" placeholder="Write product details, size, material or customization options"></textarea></div>
 <div class="col-12 d-flex gap-2 flex-wrap"><button class="btn btn-brand" type="submit"><i class="bi bi-save me-1"></i><span id="productSaveLabel">Save Product</span></button><button class="btn btn-outline-secondary" type="button" id="productCancel">Clear Form</button><span id="productMsg" class="small align-self-center"></span></div>
 </form>
 <hr>
@@ -178,7 +178,7 @@ async function loadProducts(){
  $('productsList').innerHTML='<div class="col-12 muted">Loading…</div>';
  siteConfig=await readConfig();
  const source=Array.isArray(siteConfig.products)?siteConfig.products:DEFAULT_PRODUCTS;
- managedProducts=ensureSlots(source.map(p=>({...p,imgs:(Array.isArray(p.imgs)?p.imgs:[]).slice(0,7)})));
+ managedProducts=ensureSlots(source);
  renderAdminProducts();
 }
 function renderAdminProducts(){
@@ -209,8 +209,8 @@ function editProduct(id){
  const p=managedProducts.find(x=>String(x.id)===String(id));if(!p)return;
  $('productId').value=p.id;$('productCategory').value=p.category;$('productTitle').value=p.isPlaceholder?'':p.title;
  $('productPrice').value=p.isPlaceholder?0:(p.price??0);$('productOld').value=p.old??'';$('productPromo').value=p.promo||'';
- $('productImage').value=p.img||'';const imgs=(p.imgs||[]).slice(0,7);document.querySelectorAll('.product-extra-image').forEach((el,i)=>el.value=imgs[i]||'');
- $('productDescription').value=p.description||'';$('productSaveLabel').textContent=p.isPlaceholder?'Fill Product Slot':'Update Product';
+ $('productImage').value=p.img||'';const imgs=p.imgs||[];$('productImage2').value=imgs[0]||'';$('productImage3').value=imgs[1]||'';$('productImage4').value=imgs[2]||'';
+ $('productDescription').value=p.description||'';$('productVideo').value=p.video||'';$('productSaveLabel').textContent=p.isPlaceholder?'Fill Product Slot':'Update Product';
  $('productMsg').textContent='';$('productTitle').focus();window.scrollTo({top:$('productForm').getBoundingClientRect().top+window.scrollY-100,behavior:'smooth'});
 }
 $('productCancel').addEventListener('click',()=>{$('productForm').reset();$('productId').value='';$('productPrice').value=0;$('productSaveLabel').textContent='Save Product';$('productMsg').textContent='';});
@@ -221,7 +221,7 @@ $('productForm').addEventListener('submit',async e=>{
  if(!img){msg('productMsg','Upload an image below and paste its public URL.','text-danger');return;}
  const existing=oldId?managedProducts.find(x=>String(x.id)===String(oldId)):null;
  const newId=oldId?(isNaN(Number(oldId))?oldId:Number(oldId)):Math.max(0,...managedProducts.map(x=>Number(x.id)||0))+1;
- const p={id:newId,title,category:$('productCategory').value,price:Number($('productPrice').value||0),old:$('productOld').value?Number($('productOld').value):0,promo:$('productPromo').value.trim(),description:$('productDescription').value.trim(),img,imgs:Array.from(document.querySelectorAll('.product-extra-image')).map(el=>el.value.trim()).filter(Boolean).slice(0,7),isPlaceholder:false};
+ const p={id:newId,title,category:$('productCategory').value,price:Number($('productPrice').value||0),old:$('productOld').value?Number($('productOld').value):0,promo:$('productPromo').value.trim(),description:$('productDescription').value.trim(),img,imgs:[$('productImage2').value.trim(),$('productImage3').value.trim(),$('productImage4').value.trim()].filter(Boolean).slice(0,3),video:$('productVideo').value.trim(),isPlaceholder:false};
  if(!p.imgs.length)p.imgs=[img];
  if(existing)managedProducts=managedProducts.map(x=>String(x.id)===String(oldId)?p:x);else managedProducts.push(p);
  managedProducts=ensureSlots(managedProducts);
@@ -239,15 +239,32 @@ async function deleteProduct(id){
 
 $('uploadBtn').addEventListener('click',async()=>{
  const file=$('imageFile').files[0];if(!file){msg('uploadMsg','Please choose an image first.','text-danger');return;}
- if(!file.type.startsWith('image/')){msg('uploadMsg','Please select an image file.','text-danger');return;}
+ if(!file.type.startsWith('image/')&&!file.type.startsWith('video/')){msg('uploadMsg','Please select an image or video file.','text-danger');return;}
  $('uploadBtn').disabled=true;msg('uploadMsg','Uploading…','text-primary');
  const base=safeName($('imageName').value.trim()||file.name.replace(/\.[^.]+$/,''));
  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
  const path=Date.now()+'-'+base+'.'+ext;
  const {error}=await db.storage.from(BUCKET).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
  $('uploadBtn').disabled=false;if(error){msg('uploadMsg','Upload failed: '+error.message,'text-danger');return;}
- $('imageFile').value='';$('imageName').value='';msg('uploadMsg','Image uploaded. Copy its URL below and paste it into the product form.','text-success');loadFiles();
+ $('imageFile').value='';$('imageName').value='';msg('uploadMsg','File uploaded. Copy its URL below and paste it into the product image or video field.','text-success');loadFiles();
 });
+$('logoUploadBtn').addEventListener('click',async()=>{
+ const file=$('logoFile').files[0];if(!file){msg('logoMsg','Please choose your logo image.','text-danger');return;}
+ if(!file.type.startsWith('image/')){msg('logoMsg','Logo must be an image file.','text-danger');return;}
+ $('logoUploadBtn').disabled=true;msg('logoMsg','Uploading logo…','text-primary');
+ const ext=(file.name.split('.').pop()||'png').toLowerCase().replace(/[^a-z0-9]/g,'')||'png';
+ const path='shop-logo-'+Date.now()+'.'+ext;
+ const {error:upErr}=await db.storage.from(BUCKET).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+ if(upErr){$('logoUploadBtn').disabled=false;msg('logoMsg','Logo upload failed: '+upErr.message,'text-danger');return;}
+ const {data:pub}=db.storage.from(BUCKET).getPublicUrl(path);
+ siteConfig=await readConfig();siteConfig.logo=pub.publicUrl;
+ const blob=new Blob([JSON.stringify(siteConfig,null,2)],{type:'application/json'});
+ const {error}=await db.storage.from(BUCKET).upload('site-config.json',blob,{upsert:true,contentType:'application/json',cacheControl:'0'});
+ $('logoUploadBtn').disabled=false;
+ if(error){msg('logoMsg','Logo uploaded, but saving setting failed: '+error.message,'text-danger');return;}
+ $('logoFile').value='';msg('logoMsg','Website logo updated successfully.','text-success');
+});
+
 async function assignBanner(fileName,slot,button){
  if(!slot)return;button.disabled=true;button.textContent='Saving…';siteConfig=await readConfig();siteConfig.banners=siteConfig.banners||{};siteConfig.banners[slot]=fileName;
  const blob=new Blob([JSON.stringify(siteConfig,null,2)],{type:'application/json'});
@@ -255,18 +272,18 @@ async function assignBanner(fileName,slot,button){
  button.disabled=false;button.textContent='Set Banner';if(error){msg('uploadMsg','Banner save failed: '+error.message,'text-danger');return;}msg('uploadMsg','Banner '+slot+' updated.','text-success');
 }
 async function loadFiles(){
- $('fileGrid').innerHTML='<div class="col-12 muted">Loading images…</div>';
+ $('fileGrid').innerHTML='<div class="col-12 muted">Loading files…</div>';
  const {data,error}=await db.storage.from(BUCKET).list('',{limit:100,sortBy:{column:'created_at',order:'desc'}});
  if(error){$('fileGrid').innerHTML='<div class="col-12 text-danger">Could not load images: '+error.message+'</div>';return;}
  const files=(data||[]).filter(f=>f.name&&!f.name.startsWith('.')&&f.name!=='site-config.json');
- $('fileCount').textContent=files.length+' uploaded image(s)';
- if(!files.length){$('fileGrid').innerHTML='<div class="col-12 muted">No images uploaded yet.</div>';return;}
+ $('fileCount').textContent=files.length+' uploaded file(s)';
+ if(!files.length){$('fileGrid').innerHTML='<div class="col-12 muted">No files uploaded yet.</div>';return;}
  $('fileGrid').innerHTML='';
  files.forEach(file=>{
   const {data:pub}=db.storage.from(BUCKET).getPublicUrl(file.name);
   const col=document.createElement('div');col.className='col-12 col-sm-6 col-lg-4 col-xl-3';
   const card=document.createElement('div');card.className='file-card';
-  const image=document.createElement('img');image.src=pub.publicUrl;image.alt=file.name;
+  const isVideo=/\.(mp4|webm|ogg|mov)$/i.test(file.name);const image=isVideo?document.createElement('video'):document.createElement('img');image.src=pub.publicUrl;image.alt=file.name;if(isVideo){image.controls=true;image.muted=true;image.style.width='100%';image.style.height='150px';image.style.objectFit='contain';image.style.background='#eef2f6';}
   const body=document.createElement('div');body.className='p-3';
   const title=document.createElement('div');title.className='small fw-semibold text-break mb-2';title.textContent=file.name;
   const url=document.createElement('input');url.className='form-control form-control-sm mb-2';url.value=pub.publicUrl;url.readOnly=true;
@@ -277,7 +294,7 @@ async function loadFiles(){
   const row=document.createElement('div');row.className='d-flex gap-2 mt-2';
   const select=document.createElement('select');select.className='form-select form-select-sm';select.innerHTML='<option value="">Choose banner…</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'">Banner '+n+'</option>').join('');
   const set=document.createElement('button');set.className='btn btn-sm btn-brand text-nowrap';set.textContent='Set Banner';set.onclick=()=>assignBanner(file.name,select.value,set);
-  row.append(select,set);body.append(title,url,actions,row);card.append(image,body);col.append(card);$('fileGrid').append(col);
+  if(isVideo)row.classList.add('d-none');row.append(select,set);body.append(title,url,actions,row);card.append(image,body);col.append(card);$('fileGrid').append(col);
  });
 }
 checkSession();
