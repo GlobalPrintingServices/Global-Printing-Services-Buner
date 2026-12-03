@@ -41,10 +41,10 @@
     <style>
         :root {
             /* Professional Global Color Palette */
-            --brand-primary: #10487c; /* Dark blue */
-            --brand-hover: #2b2db0; /* Dark Blue for interactions */
-            --accent-gold: #d69e2e; /* Premium Gold for promotions */
-            --bg-light: #fcfcf8; /* Clean cool gray background */
+            --brand-primary: #1769aa; /* Professional blue */
+            --brand-hover: #0d4f86; /* Deep blue interactions */
+            --accent-gold: #8bbde8; /* Light blue accent */
+            --bg-light: #f3f7fb; /* Soft cool grey */
             --text-main: #2d3748;
         }
 
@@ -57,8 +57,8 @@
 
         /* Top Bar */
         .top-bar {
-            background: #020b3b; /* Darker navy for top bar */
-            color: #e2e8f0;
+            background: #e7f1fa; /* Light blue top bar */
+            color: #24435f;
             padding: 10px 0;
             font-size: 13px;
             letter-spacing: 0.5px;
@@ -66,7 +66,7 @@
 
         /* Navbar */
         .brand-bg {
-            background: var(--brand-primary);
+            background: linear-gradient(110deg, #0d4778, #1769aa, #2d83bd);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
         }
 
@@ -74,7 +74,7 @@
             width: 48px;
             height: 48px;
             border-radius: 10px;
-            background: linear-gradient(135deg, #ffffff, #e2e8f0);
+            background: linear-gradient(135deg, #ffffff, #e8f3fc);
             color: var(--brand-primary);
             font-weight: 800;
             display: flex;
@@ -551,7 +551,7 @@ footer .text-muted { color: #617286 !important; }
         <div class="container">
 		<!-- GLobal Priting & Laser Hub Logo -->
             <a class="navbar-brand d-flex align-items-center gap-3" href="#">
-                <div class="logo-box">GPL</div>
+                <div class="logo-box"><span id="navLogoText">GPL</span><img id="navLogoImg" alt="Global Printing logo" style="display:none;width:100%;height:100%;object-fit:contain;border-radius:10px;"></div>
                 <div class="lh-sm">
                     <div class="fw-bold fs-4">Global Printing & Laser Hub</div>
                     <small style="font-size: 0.8rem; opacity: 0.9;"> Find your products here </small>
@@ -838,7 +838,7 @@ body{
             <div class="row g-5">
                 <div class="col-12 col-md-4">
                     <a class="navbar-brand d-flex align-items-center gap-2 mb-4" href="#">
-                        <div class="logo-box" style="width:40px;height:40px;font-size:1rem;">GPL</div>
+                        <div class="logo-box" style="width:40px;height:40px;font-size:1rem;"><span id="footerLogoText">GPL</span><img id="footerLogoImg" alt="Global Printing logo" style="display:none;width:100%;height:100%;object-fit:contain;border-radius:10px;"></div>
                         <div class="fw-bold fs-5 text-dark">Global Printing & Laser Hub</div>
                     </a>
                     <p class="text-muted">Setting the global standard for custom printing  & acrylic products. Your vision, crafted with absolute precision.</p>
@@ -897,7 +897,7 @@ body{
                     <div class="row g-5">
                         <div class="col-12 col-lg-7">
                             <div class="position-relative mb-4 bg-light rounded-4 border p-2 text-center" style="height:450px; display:flex; align-items:center; justify-content:center;">
-                                <img id="modalMainImg" class="img-fluid rounded" style="max-height:100%; max-width:100%; object-fit:contain;" onerror="this.src='https://placehold.co/800x600/f8fafc/a0aec0?text=Product+Image'">
+                                <img id="modalMainImg" class="img-fluid rounded" style="max-height:100%; max-width:100%; object-fit:contain;" onerror="this.src='https://placehold.co/800x600/f8fafc/a0aec0?text=Product+Image'"><video id="modalMainVideo" controls playsinline style="display:none;max-width:100%;max-height:100%;border-radius:12px;"></video>
                             </div>
                             
                             <div class="d-flex justify-content-center gap-3" id="modalThumbs"></div>
@@ -1019,7 +1019,7 @@ body{
             const result = products.map(p => ({
                 ...p,
                 category: PRODUCT_CATEGORIES.includes(p.category) ? p.category : getProductCategory(p),
-                imgs: (Array.isArray(p.imgs) ? p.imgs : []).slice(0, 7)
+                imgs: (Array.isArray(p.imgs) ? p.imgs : []).slice(0, 3)
             }));
             PRODUCT_CATEGORIES.forEach(category => {
                 let existingSlots = result.filter(p => p.isPlaceholder && p.category === category).length;
@@ -1119,39 +1119,24 @@ body{
             document.getElementById('modalPrice').innerText = fmt(p.price);
             
             const mainImg = document.getElementById('modalMainImg');
+            const mainVideo = document.getElementById('modalMainVideo');
             const thumbsContainer = document.getElementById('modalThumbs');
             thumbsContainer.innerHTML = '';
-
-            // Use the main image and any optional detail images.
-            const detailImages = [p.img, ...(Array.isArray(p.imgs) ? p.imgs : [])].filter(Boolean).slice(0, 8);
-            mainImg.src = detailImages[0] || getPlaceholder(p.title);
-
-            // Render available thumbnails.
+            const detailImages = [p.img, ...(Array.isArray(p.imgs) ? p.imgs : [])].filter(Boolean).slice(0, 4);
+            const showImage = src => { mainVideo.pause(); mainVideo.style.display='none'; mainImg.style.display='block'; mainImg.src=src; };
+            showImage(detailImages[0] || getPlaceholder(p.title));
             detailImages.forEach(src => {
-                const wrapper = document.createElement('div');
-                wrapper.className = 'thumb-wrapper';
-                wrapper.style.width = '100px'; 
-                wrapper.innerHTML = `
-                    <img src="${src}" class="thumb-img" onerror="this.src='${getPlaceholder('Missing')}'">
-                    <div class="thumb-icon"><i class="bi bi-zoom-in"></i></div>
-                `;
-                
-                wrapper.onclick = function() {
-                    // Remove active state from all
-                    document.querySelectorAll('.thumb-wrapper').forEach(el => el.classList.remove('active'));
-                    // Add active state to clicked
-                    wrapper.classList.add('active');
-                    // Change main image
-                    mainImg.src = src;
-                };
-                
+                const wrapper = document.createElement('div'); wrapper.className='thumb-wrapper'; wrapper.style.width='100px';
+                wrapper.innerHTML = `<img src="${src}" class="thumb-img" onerror="this.src='${getPlaceholder('Missing')}'"><div class="thumb-icon"><i class="bi bi-zoom-in"></i></div>`;
+                wrapper.onclick=()=>{document.querySelectorAll('.thumb-wrapper').forEach(el=>el.classList.remove('active'));wrapper.classList.add('active');showImage(src);};
                 thumbsContainer.appendChild(wrapper);
             });
-
-            // Make first thumb active by default
-            if(thumbsContainer.firstChild) {
-                thumbsContainer.firstChild.classList.add('active');
+            if (p.video) {
+                const videoThumb=document.createElement('button'); videoThumb.type='button'; videoThumb.className='btn btn-outline-primary btn-sm'; videoThumb.innerHTML='<i class="bi bi-play-circle me-1"></i>Play Video';
+                videoThumb.onclick=()=>{document.querySelectorAll('.thumb-wrapper').forEach(el=>el.classList.remove('active'));mainImg.style.display='none';mainVideo.style.display='block';mainVideo.src=p.video;mainVideo.load();};
+                thumbsContainer.appendChild(videoThumb);
             }
+            if(thumbsContainer.firstChild && thumbsContainer.firstChild.classList.contains('thumb-wrapper')) thumbsContainer.firstChild.classList.add('active');
 
             // Construct WhatsApp Order Message
             const msg = encodeURIComponent(`Hello Global Printing,\n\nI am interested in purchasing:\n*Product:* ${p.title}\n*Price:* ${fmt(p.price)}\n\nPlease provide me with more details on customization and delivery.\n\nThank you.`);
@@ -1170,6 +1155,7 @@ body{
                 if (response.ok) {
                     const config = await response.json();
                     if (Array.isArray(config.products)) sourceProducts = config.products;
+                    if (config.logo) { ['navLogoImg','footerLogoImg'].forEach(id=>{const el=document.getElementById(id);if(el){el.src=config.logo;el.style.display='block';}}); ['navLogoText','footerLogoText'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';}); }
                 }
             } catch (error) {
                 console.warn('Could not load admin-managed products; showing built-in products.', error);
