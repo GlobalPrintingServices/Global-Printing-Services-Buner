@@ -870,20 +870,42 @@ body{
                 </div>
             </div>
 
+
+
 <div class="text-center mt-5">
     <h6 class="text-muted text-uppercase fw-bold mb-3"
         style="font-size: 12px; letter-spacing: 1px;">
         Global Visitors
     </h6>
 
-    <a href="https://globalprintingservices.github.io/Global-Printing-Services-Buner/">
-        <img
-            src="https://hitwebcounter.com/counter/counter.php?page=21434718&style=0001&nbdigits=5&type=page"
-            alt="Global Visitors"
-            class="rounded shadow-sm">
-    </a>
+    <div id="globalVisitorCount"
+         style="font-size:22px; font-weight:bold;">
+        00001
+    </div>
 </div>
 
+<script>
+(async function () {
+    try {
+        const response = await fetch(
+          "https://counterapi.com/api/globalprintingservices.github.io/view/global-printing-services-buner?startNumber=0&unique=true"
+        );
+
+        const data = await response.json();
+
+        if (typeof data.value === "number") {
+            document.getElementById("globalVisitorCount")
+                .textContent = String(data.value).padStart(5, "0");
+        }
+    } catch (error) {
+        document.getElementById("globalVisitorCount")
+            .textContent = "-----";
+    }
+})();
+</script>
+
+
+			
             <div class="text-center text-muted small mt-5 pt-4 border-top">
                 Powered by Muhammad Ali SST-IT. All rights reserved &copy; 2026.
             </div>
